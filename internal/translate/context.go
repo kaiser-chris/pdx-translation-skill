@@ -162,7 +162,7 @@ func Write(w io.Writer, p *project.Project, language string, items []Item, optio
 	fmt.Fprintf(w, "# Translation batch: %s → %s (%d keys)\n\n", base.Name, language, len(items))
 
 	if len(g.Notes) > 0 {
-		fmt.Fprintln(w, "## Style notes for this mod")
+		fmt.Fprintln(w, "## Style notes")
 		for _, note := range g.Notes {
 			fmt.Fprintf(w, "- %s\n", note)
 		}
@@ -182,9 +182,12 @@ func Write(w io.Writer, p *project.Project, language string, items []Item, optio
 	}
 
 	if len(terms) > 0 {
-		fmt.Fprintln(w, "## Glossary (binding)")
+		fmt.Fprintln(w, "## Glossary (binding; (mod) marks the mod's own terms, the rest is the game's vocabulary)")
 		for _, term := range terms {
 			line := fmt.Sprintf("- %s → %s", term.Source, term.Target)
+			if term.Origin == glossary.OriginMod {
+				line += " (mod)"
+			}
 			if term.Keep {
 				line += " (keep as is)"
 			}

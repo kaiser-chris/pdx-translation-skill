@@ -400,11 +400,17 @@ func (c *checker) compare(source, translated *modloc.Entry, language string, g *
 
 	for _, term := range g.Matching(visibleSource) {
 		if !term.Satisfied(translated.Text) {
-			issue(Warning, "glossary", "%q should be translated as %q", term.Source, term.Target)
+			// The game itself is not fully consistent, so its terms are hints.
+			severity := Warning
+			if term.Origin == glossary.OriginGame {
+				severity = Info
+			}
+
+			issue(severity, "glossary", "%q should be translated as %q (%s glossary)", term.Source, term.Target, term.Origin)
 		}
 
 		if avoided := term.Avoided(translated.Text); len(avoided) > 0 {
-			issue(Warning, "avoid", "uses %s for %q; the glossary says %q", strings.Join(avoided, ", "), term.Source, term.Target)
+			issue(Warning, "avoid", "uses %s for %q; the %s glossary says %q", strings.Join(avoided, ", "), term.Source, term.Origin, term.Target)
 		}
 	}
 

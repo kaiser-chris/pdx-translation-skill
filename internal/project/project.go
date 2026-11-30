@@ -10,6 +10,7 @@ import (
 	"github.com/kaiser-chris/pdx-parser-go/folders"
 	"github.com/kaiser-chris/pdx-parser-go/localization"
 
+	"github.com/kaiser-chris/pdx-translate/glossaries"
 	"github.com/kaiser-chris/pdx-translate/internal/config"
 	"github.com/kaiser-chris/pdx-translate/internal/corpus"
 	"github.com/kaiser-chris/pdx-translate/internal/glossary"
@@ -124,20 +125,58 @@ func (p *Project) Corpus(language string) *corpus.Corpus {
 	return c
 }
 
-// Glossary returns the glossary of a language.
+// Glossary returns the glossary of a language: the mod glossary layered over
+// the game glossary.
 func (p *Project) Glossary(language string) (*glossary.Glossary, error) {
 	if g, ok := p.glossaries[language]; ok {
 		return g, nil
 	}
 
-	g, err := glossary.Load(p.Config.Resolve(p.Config.Glossary), language)
+	game, err := p.GameGlossary(language)
 	if err != nil {
 		return nil, err
 	}
 
+	mod, err := p.ModGlossary(language)
+	if err != nil {
+		return nil, err
+	}
+
+	g := glossary.Merge(game, mod)
 	p.glossaries[language] = g
 
 	return g, nil
+}
+
+// ModGlossary returns the mod's own glossary of a language; empty when the
+// file does not exist yet.
+func (p *Project) ModGlossary(language string) (*glossary.Glossary, error) {
+	return glossary.Load(p.Config.Resolve(p.Config.Glossary), language, glossary.OriginMod)
+}
+
+// ModGlossaryPath is the file of the mod glossary of a language.
+func (p *Project) ModGlossaryPath(language string) string {
+	return filepath.Join(p.Config.Resolve(p.Config.Glossary), language+".yml")
+}
+
+// GameGlossary returns the game glossary of a language, as configured.
+func (p *Project) GameGlossary(language string) (*glossary.Glossary, error) {
+	switch source := p.Config.GameGlossary; source {
+	case "none":
+		return glossary.Empty(language), nil
+	case "":
+		data, ok, err := glossaries.Game(language)
+		if err != nil {
+			return nil, err
+		}
+		if !ok {
+			return glossary.Empty(language), nil
+		}
+
+		return glossary.Parse(data, glossaries.Name(language), language, glossary.OriginGame)
+	default:
+		return glossary.Load(p.Config.Resolve(source), language, glossary.OriginGame)
+	}
 }
 
 // Text looks a key up in the mod first and then the references.

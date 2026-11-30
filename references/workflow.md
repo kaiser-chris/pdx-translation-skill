@@ -24,6 +24,10 @@ writes `pdx-translate.json` in the mod repository:
   `PDX_TRANSLATE_GAME` overrides it, which is useful in CI or on another machine.
 - `references`: other mods (frameworks) whose localization is used to resolve
   `$keys$` and as additional examples.
+- `glossary`: the folder of the mod glossary files (`<language>.yml`).
+- `game_glossary`: optional. Left out, the game glossary built into the tool is
+  used; `"none"` turns it off; a folder replaces it with that folder's
+  `<language>.yml` files. See [glossary.md](glossary.md).
 
 ## Markers
 

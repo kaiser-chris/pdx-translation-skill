@@ -338,7 +338,7 @@ func (c *Corpus) Terms(text string) []Term {
 			}
 
 			entry, ok := c.terms[phrase]
-			if !ok {
+			if !ok || entry.untranslated() {
 				continue
 			}
 
@@ -356,6 +356,19 @@ func (c *Corpus) Terms(text string) []Term {
 	}
 
 	return found
+}
+
+// untranslated reports whether the game always keeps the text as it is.
+// Those are mostly proper names, such as ship names ("Research"), and say
+// nothing about how to translate the word.
+func (e *termEntry) untranslated() bool {
+	for target := range e.targets {
+		if !strings.EqualFold(target, e.source) {
+			return false
+		}
+	}
+
+	return true
 }
 
 func (e *termEntry) term() Term {

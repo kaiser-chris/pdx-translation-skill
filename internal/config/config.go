@@ -35,8 +35,13 @@ type Config struct {
 	// reference and for resolving keys, such as frameworks the mod uses.
 	References []string `json:"references,omitempty"`
 
-	// Glossary is the folder holding <language>.yml glossary files.
+	// Glossary is the folder holding the mod's <language>.yml glossary files.
 	Glossary string `json:"glossary"`
+
+	// GameGlossary selects the game glossary layered under the mod's: empty
+	// for the one built into pdx-translate, "none" for no game glossary, or
+	// a folder holding <language>.yml files to use instead.
+	GameGlossary string `json:"game_glossary,omitempty"`
 
 	// Dir is the folder the project file is in; relative paths are relative
 	// to it.

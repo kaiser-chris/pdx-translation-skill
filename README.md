@@ -13,8 +13,10 @@ lets a language model translate whole batches, with:
   translates, keys of the same shape (`state_building_*_max_level_add` →
   `$building_x$-Maximalstufe`), and similar sentences, all taken from the roughly
   119k lines the game ships per language;
-- **a per-language glossary** that makes the mod's own terms consistent, and
-  allows placeholders like `$orcish$` to be declined;
+- **two glossaries per language**: the game's own vocabulary, built in (German
+  ships with about 140 terms), and a mod glossary for the mod's own terms, which
+  can also override game terms and allows placeholders like `$orcish$` to be
+  declined;
 - **resolved references**: what each `$key$` and `[concept]` shows in game, so
   sentences can be built around it;
 - **a validator** for markup, glossary use, length, stale and missing keys. It
@@ -40,7 +42,9 @@ In a mod repository:
 pdx-translate init --lang german,simp_chinese --game "E:/SteamLibrary/steamapps/common/Victoria 3"
 pdx-translate validate                                   # compact text for an LLM
 pdx-translate validate --format html                     # translation-report.html for people
+pdx-translate glossary init --lang german                # create the mod glossary
 pdx-translate terms --lang german                        # glossary candidates
+pdx-translate glossary add --lang german --source Supremacy --target Vorherrschaft
 pdx-translate lookup --lang german "Supremacy"           # how the game and mod translate it
 pdx-translate context --lang german --next 20            # next batch with full context
 pdx-translate apply --lang german --input batch.json     # write a batch back

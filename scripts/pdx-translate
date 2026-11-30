@@ -7,7 +7,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 bin="$root/bin/pdx-translate"
 case "$(uname -s 2>/dev/null)" in MINGW*|MSYS*|CYGWIN*) bin="$bin.exe" ;; esac
 
-if [ ! -x "$bin" ] || [ -n "$(find "$root/cmd" "$root/internal" "$root/go.mod" "$root/go.sum" -newer "$bin" -print -quit 2>/dev/null)" ]; then
+if [ ! -x "$bin" ] || [ -n "$(find "$root/cmd" "$root/internal" "$root/glossaries" "$root/go.mod" "$root/go.sum" -newer "$bin" -print -quit 2>/dev/null)" ]; then
   (cd "$root" && go build -o "$bin" ./cmd/pdx-translate) >&2
 fi
 

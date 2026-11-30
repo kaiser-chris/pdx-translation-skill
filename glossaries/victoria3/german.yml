@@ -1,0 +1,415 @@
+# Game glossary: Victoria 3, English → German.
+#
+# The game's own words for its concepts, taken from Paradox's German
+# translation (concept_*, interest group, pop type and building keys). It is
+# built into pdx-translate and layered under every mod's glossary; a mod
+# glossary entry with the same source replaces the entry here.
+#
+# Scope: terms a mod writes out in plain text ("Interest Groups"), where a
+# translator without the game at hand would pick a different word. Terms that
+# translate to the obvious word, and words that are mostly not game terms in
+# English, are left out. When in doubt, check with:
+#   pdx-translate lookup --lang german --game "<term>"
+#
+# Mismatches with this glossary are reported as info, not warnings: the game
+# itself is not fully consistent. Words under avoid are always warnings, so
+# only list words there that are wrong in every context.
+language: german
+
+notes:
+  - Use the game's German vocabulary from the glossary; players know these words from the game's interface.
+  - "Pop stays Pop, plural Pops (Pop-Bedarf, Pop-Wachstum); never Bevölkerungsgruppe or Einwohner for a Pop."
+  - Event texts speak as the nation in first person plural (wir, unser); tooltips and descriptions are impersonal. Avoid du; use Sie only where the game does.
+  - "Quotes are „…“; dashes are spaced en dashes ( – )."
+
+terms:
+  # Pops and society
+  - source: Pop
+    target: Pop
+    case_sensitive: true
+    avoid: [Bevölkerungsgruppe, Einwohnergruppe]
+    note: plural Pops; compounds with hyphen (Pop-Bedarf)
+  - source: Interest Group
+    target: Interessengruppe
+    avoid: [Interessensgruppe, Interessenverband]
+  - source: Strata
+    source_forms: [Stratum]
+    target: Schicht
+    note: Lower/Middle/Upper Strata = Unter-/Mittel-/Oberschicht
+  - source: Lower Strata
+    target: Unterschicht
+  - source: Middle Strata
+    target: Mittelschicht
+  - source: Upper Strata
+    target: Oberschicht
+  - source: Standard of Living
+    target: Lebensstandard
+  - source: Qualifications
+    target: Qualifikation
+  - source: Literacy
+    target: Alphabetisierung
+    avoid: [Lesefähigkeit, Literalität]
+  - source: Radicals
+    source_forms: [Radical]
+    target: Radikal
+    case_sensitive: true
+  - source: Turmoil
+    target: Aufruhr
+  - source: Accepted Culture
+    target: akzeptierte Kultur
+    forms: [akzeptierten Kultur]
+  - source: Primary Culture
+    target: Hauptkultur
+  - source: State Religion
+    target: Staatsreligion
+  - source: Cultural Trait
+    target: Kultureigenschaft
+  - source: Heritage Trait
+    target: Herkunftseigenschaft
+  - source: Discrimination
+    target: Diskriminierung
+  - source: Migration Attraction
+    target: Migrationsanziehung
+  - source: Mass Migration
+    target: Massenmigration
+  - source: Jobseekers
+    source_forms: [Jobseeker]
+    target: Arbeitssuchende
+  - source: Dependents
+    source_forms: [Dependent]
+    target: Angehörige
+    case_sensitive: true
+
+  # Interest groups
+  - source: Landowners
+    target: Grundbesitzer
+    avoid: [Landbesitzer]
+  - source: Industrialists
+    target: Industrielle
+  - source: Armed Forces
+    target: Streitkräfte
+  - source: Petite Bourgeoisie
+    target: Kleinbürger
+  - source: Intelligentsia
+    target: Intellektuelle
+    avoid: [Intelligenzija]
+  - source: Trade Unions
+    target: Gewerkschafter
+    forms: [Gewerkschaft]
+  - source: Rural Folk
+    target: Landbewohner
+    avoid: [Landleute]
+  - source: Devout
+    target: Fromme
+    forms: [Frommen]
+    case_sensitive: true
+
+  # Pop types
+  - source: Aristocrats
+    target: Aristokraten
+  - source: Capitalists
+    target: Kapitalisten
+  - source: Clergymen
+    target: Kleriker
+  - source: Officers
+    target: Offiziere
+  - source: Bureaucrats
+    target: Bürokraten
+  - source: Engineers
+    target: Ingenieure
+  - source: Academics
+    target: Akademiker
+  - source: Shopkeepers
+    target: Verkäufer
+    avoid: [Ladenbesitzer]
+  - source: Clerks
+    target: Büroangestellte
+    avoid: [Schreiber]
+  - source: Machinists
+    target: Maschinisten
+  - source: Laborers
+    target: Arbeiter
+    avoid: [Tagelöhner, Hilfsarbeiter]
+  - source: Farmers
+    target: Landwirte
+  - source: Peasants
+    target: Bauern
+  - source: Servicemen
+    target: Soldaten
+  - source: Slaves
+    target: Sklaven
+
+  # Politics
+  - source: Law
+    target: Gesetz
+  - source: Law Group
+    target: Gesetzesgruppe
+  - source: Enactment
+    source_forms: [Enact, Enacted, Enacting]
+    target: Beschluss
+    forms: [beschließen, beschlossen, beschließend]
+  - source: Repeal
+    target: Widerruf
+    forms: [widerrufen, widerruft]
+  - source: Legitimacy
+    target: Legitimität
+  - source: Authority
+    target: Autorität
+    case_sensitive: true
+    avoid: [Behörde]
+  - source: Bureaucracy
+    target: Bürokratie
+  - source: Influence
+    target: Einfluss
+    case_sensitive: true
+  - source: Clout
+    target: politischer Druck
+    forms: [politischen Druck]
+  - source: Political Movement
+    target: Protestbewegung
+    avoid: [politische Bewegung]
+  - source: Ideology
+    source_forms: [Ideologies]
+    target: Ideologie
+  - source: Decree
+    target: Erlass
+    forms: [Erlasse]
+    avoid: [Dekret]
+  - source: Journal Entry
+    source_forms: [Journal Entries]
+    target: Journaleintrag
+    forms: [Journaleinträge]
+    avoid: [Tagebuch]
+  - source: Event
+    target: Ereignis
+    case_sensitive: true
+    avoid: [Veranstaltung]
+  - source: Decision
+    target: Entscheidung
+    case_sensitive: true
+  - source: Modifier
+    target: Modifikator
+  - source: Head of State
+    target: Landesoberhaupt
+    avoid: [Staatsoberhaupt]
+  - source: Ruler
+    target: Herrscher
+  - source: Heir
+    target: Erbe
+    case_sensitive: true
+  - source: Commander
+    target: Befehlshaber
+    avoid: [Kommandant]
+  - source: Character
+    target: Charakter
+    case_sensitive: true
+  - source: Election
+    target: Wahl
+  - source: Party
+    source_forms: [Parties]
+    target: Partei
+    case_sensitive: true
+    note: a political party; mods often use Party for something else and override it
+  - source: Political Lobby
+    source_forms: [Political Lobbies]
+    target: Politlobby
+    forms: [Politlobbys]
+
+  # Economy
+  - source: Goods
+    target: Ware
+    case_sensitive: true
+    avoid: [Güter]
+  - source: Building
+    target: Gebäude
+    case_sensitive: true
+  - source: Building Level
+    target: Gebäudestufe
+    avoid: [Gebäudelevel]
+  - source: Max Level
+    target: Maximalstufe
+    note: modifier names follow $building_x$-Maximalstufe
+  - source: Production Method
+    target: Produktionsmethode
+  - source: Throughput
+    target: Durchsatz
+  - source: Construction
+    target: Bau
+    case_sensitive: true
+    note: Construction Points = Baupunkte
+  - source: Construction Sector
+    target: Bausektor
+  - source: Market
+    target: Markt
+    forms: [Märkte]
+  - source: World Market
+    target: Weltmarkt
+  - source: Market Access
+    target: Marktzugriff
+  - source: Infrastructure
+    target: Infrastruktur
+  - source: Treasury
+    target: Landeskasse
+    avoid: [Schatzkammer]
+  - source: Gold Reserves
+    target: Goldreserven
+  - source: Investment Pool
+    target: Investitionsfonds
+  - source: Company
+    source_forms: [Companies]
+    target: Kompanie
+    case_sensitive: true
+    avoid: [Firma]
+    note: a Victoria 3 company; Chartered Company = Handelskompanie
+  - source: Wage
+    target: Gehalt
+    forms: [Gehälter]
+    avoid: [Löhne]
+  - source: Tariff
+    target: Zoll
+    forms: [Zölle]
+  - source: Shortage
+    target: Knappheit
+  - source: Subsistence
+    target: Subsistenz
+  - source: Arable Land
+    target: Ackerland
+  - source: Resource Potential
+    target: Ressourcenvorkommen
+  - source: Port
+    target: Hafen
+    forms: [Häfen]
+    case_sensitive: true
+  - source: Barracks
+    target: Kaserne
+  - source: Convoy
+    target: Konvoi
+  - source: Gross Domestic Product
+    target: Bruttoinlandsprodukt
+  - source: GDP
+    target: BIP
+    case_sensitive: true
+
+  # Technology
+  - source: Technology
+    source_forms: [Technologies]
+    target: Technik
+    avoid: [Technologie]
+  - source: Technology Spread
+    source_forms: [Tech Spread]
+    target: Technikverbreitung
+
+  # Diplomacy and states
+  - source: State
+    target: Staat
+    case_sensitive: true
+    note: the map state; State Region = Staatsregion
+  - source: State Region
+    target: Staatsregion
+  - source: Incorporated
+    target: inkorporiert
+  - source: Unincorporated
+    target: nicht-inkorporiert
+  - source: Homeland
+    target: Heimatland
+    forms: [Heimatländer]
+  - source: Subject
+    target: Klientelland
+    forms: [Klientelländer, Klientel]
+    case_sensitive: true
+    avoid: [Untertan, Vasallenstaat]
+    note: only the diplomatic concept, written capitalized
+  - source: Overlord
+    target: Suzerän
+    avoid: [Oberherr, Lehnsherr]
+  - source: Vassal
+    target: Vasall
+  - source: Puppet
+    target: Marionette
+  - source: Protectorate
+    target: Protektorat
+  - source: Tributary
+    source_forms: [Tributaries]
+    target: Tribut
+  - source: Power Bloc
+    target: Machtblock
+    forms: [Machtblöcke]
+  - source: Great Power
+    target: Großmacht
+    forms: [Großmächte]
+  - source: Major Power
+    target: Mittelmacht
+    forms: [Mittelmächte]
+  - source: Minor Power
+    target: Kleinmacht
+    forms: [Kleinmächte]
+  - source: Diplomatic Play
+    target: Diplomatiespiel
+    avoid: [diplomatisches Spiel]
+  - source: Diplomatic Action
+    target: Diplomatenaktion
+  - source: Diplomatic Pact
+    target: Diplomatiepakt
+  - source: Infamy
+    target: Verrufenheit
+    avoid: [Schande, Berüchtigtheit]
+  - source: Relations
+    target: Beziehungen
+    case_sensitive: true
+  - source: Rivalry
+    source_forms: [Rivalries]
+    target: Rivalität
+  - source: Obligation
+    target: Verpflichtung
+  - source: Treaty
+    source_forms: [Treaties]
+    target: Vertrag
+    forms: [Verträge]
+  - source: Truce
+    target: Waffenstillstand
+  - source: Claim
+    target: Anspruch
+    forms: [Ansprüche]
+    case_sensitive: true
+  - source: Secession
+    target: Sezession
+  - source: Liberty Desire
+    target: Freiheitsdrang
+
+  # Military
+  - source: War Goal
+    target: Kriegsziel
+  - source: War Support
+    target: Kriegswille
+    avoid: [Kriegsunterstützung]
+  - source: Peace Deal
+    target: Friedensvertrag
+  - source: Battalion
+    target: Bataillon
+  - source: Manpower
+    target: Mannstärke
+    avoid: [Arbeitskraft]
+  - source: Mobilization
+    target: Mobilisierung
+  - source: Conscription
+    target: Einberufung
+  - source: Conscripts
+    target: Wehrpflichtige
+    forms: [Einberufene]
+  - source: Army
+    source_forms: [Armies]
+    target: Armee
+  - source: Navy
+    target: Marine
+  - source: Fleet
+    target: Flotte
+  - source: Flotilla
+    target: Flottille
+    forms: [Flotille]
+  - source: Morale
+    target: Moral
+  - source: Attrition
+    target: Zermürbung
+    avoid: [Abnutzung]
+
+placeholders: {}
