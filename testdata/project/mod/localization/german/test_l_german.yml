@@ -1,0 +1,9 @@
+﻿l_german:
+ # Laws
+ lawgroup_test_hegemony: "$orcish$ Hegemonie" #deepl:123
+ law_test_enforced_desc: "Die soziale Hegemonie von [concept_culture] wird durchgesetzt." #deepl:456
+ law_test_supremacy: "Elfische Vormachtstellung"
+ test_bold: "Warte #v 10 Tage#!#!."
+ orcish: "Orkisch"
+ concept_culture: "Kultur"
+ old_key: "Gibt es nicht mehr"

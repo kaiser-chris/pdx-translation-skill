@@ -1,0 +1,59 @@
+# pdx-translate
+
+Context-aware translation of Victoria 3 mod localization, built as a skill for
+LLM agents (see [SKILL.md](SKILL.md)).
+
+Tools that send one localization key at a time to a machine translator get
+neither the game's terminology nor the mod's own earlier choices. The result is
+translations like `"$elven$ Die Vorherrschaft …"`, *Supremacy* translated three
+different ways, and modifier names that don't match the game's pattern. This tool
+lets a language model translate whole batches, with:
+
+- **the game's own translations as reference**: names the game already
+  translates, keys of the same shape (`state_building_*_max_level_add` →
+  `$building_x$-Maximalstufe`), and similar sentences, all taken from the roughly
+  119k lines the game ships per language;
+- **a per-language glossary** that makes the mod's own terms consistent, and
+  allows placeholders like `$orcish$` to be declined;
+- **resolved references**: what each `$key$` and `[concept]` shows in game, so
+  sentences can be built around it;
+- **a validator** for markup, glossary use, length, stale and missing keys. It
+  writes compact text for LLMs or an HTML report for people;
+- **safe writing**: `apply` validates every translation, keeps file layout and BOM,
+  and marks lines with source and output hashes. Lines edited by people are then
+  detected and never overwritten.
+
+## Build
+
+```
+go build -o bin/pdx-translate.exe ./cmd/pdx-translate
+```
+
+The wrappers `scripts/pdx-translate` (bash) and `scripts/pdx-translate.ps1` build
+on first use.
+
+## Use
+
+In a mod repository:
+
+```
+pdx-translate init --lang german,simp_chinese --game "E:/SteamLibrary/steamapps/common/Victoria 3"
+pdx-translate validate                                   # compact text for an LLM
+pdx-translate validate --format html                     # translation-report.html for people
+pdx-translate terms --lang german                        # glossary candidates
+pdx-translate lookup --lang german "Supremacy"           # how the game and mod translate it
+pdx-translate context --lang german --next 20            # next batch with full context
+pdx-translate apply --lang german --input batch.json     # write a batch back
+```
+
+The full workflow is in [SKILL.md](SKILL.md) and [references/](references/).
+
+## As a Claude Code skill
+
+Link this folder into your skills folder, for example on Windows:
+
+```
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\pdx-translate" -Target "D:\Development\projects\victoria3\pdx-translate"
+```
+
+Parsing is done by [pdx-parser-go](https://github.com/kaiser-chris/pdx-parser-go).

@@ -1,0 +1,8 @@
+language: german
+terms:
+  - source: Supremacy
+    target: Vorherrschaft
+    avoid: [Vormachtstellung]
+placeholders:
+  orcish:
+    forms: [orkisch, orkische, orkischen]

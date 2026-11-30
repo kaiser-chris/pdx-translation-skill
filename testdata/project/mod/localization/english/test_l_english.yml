@@ -1,0 +1,9 @@
+﻿l_english:
+ # Laws
+ lawgroup_test_hegemony: "$orcish$ Hegemony"
+ law_test_enforced_desc: "The social hegemony of $orcish$ [concept_culture] is enforced."
+ law_test_supremacy: "Elven Supremacy"
+ law_test_new: "A brand new law"
+ test_bold: "Wait #v 10 days#!."
+ orcish: "Orkish"
+ concept_culture: "Culture"

@@ -1,0 +1,154 @@
+---
+name: pdx-translate
+description: Translate, validate and repair the localization of Victoria 3 (Paradox) mods, the l_<language> .yml files, with the game's own translations as context and a per-language glossary for consistency. Use when asked to translate a mod's localization, fix machine translations, check translations for broken markup or inconsistent terms, or produce a translation report.
+---
+
+# pdx-translate
+
+You are the translator; `pdx-translate` gives you the context and checks your work.
+It knows the game's own professional translations (about 119k lines per language),
+the mod's glossary and every key's translation status, and it writes your
+translations into the files without breaking them.
+
+**Never edit localization .yml files by hand.** Always write translations through
+`apply`. It validates them, keeps file layout, BOM and line endings, and records
+which source text each translation was made from.
+
+## Running the tool
+
+Run the wrapper from this skill's folder. It builds the Go binary on first use and
+whenever the sources change (Go 1.26+ must be on PATH):
+
+```
+<skill>/scripts/pdx-translate <command> [flags]       # bash / Git Bash
+<skill>/scripts/pdx-translate.ps1 <command> [flags]   # PowerShell
+```
+
+Run it from the mod's repository. It finds `pdx-translate.json` in the working
+folder or a folder above it. `<command> -h` lists the flags.
+
+| Command | Use it to |
+|---|---|
+| `init` | create `pdx-translate.json` and empty glossaries (once per mod) |
+| `validate` | check everything; default output is compact text for you, `--format html` writes a report for people |
+| `status` | count keys per status, `--list missing,stale` to name them |
+| `terms` | find mod terms and adjective placeholders that need glossary entries |
+| `lookup` | see how the game (and the mod) translates a word or key pattern |
+| `context` | get the next batch of keys with everything needed to translate them |
+| `apply` | write a JSON object `{"key": "translation"}` into the files |
+
+## Key status
+
+`status`, `validate` and `context` label every key:
+
+- `missing`: no translation. The game shows the raw key.
+- `untranslated`: still the source text.
+- `stale`: the source text changed since the key was translated.
+- `legacy-mt`: old one-key-at-a-time DeepL output (`#deepl:` marker). Often wrong.
+- `machine`: written by this tool (`#loc:` marker) and unchanged since.
+- `edited`: written by this tool, then changed by a person. **Locked.**
+- `human`: written by a person (no marker). **Locked.**
+- `no-text`: nothing to translate, only markup.
+
+Locked keys are never overwritten unless the user explicitly asks for it
+(`apply --overwrite-locked`).
+
+## Workflow
+
+### 1. Get an overview
+
+```
+pdx-translate validate --lang german
+pdx-translate status --lang german --by-file
+```
+
+Fix `error`s first. Markup errors break the text in game, and missing keys show
+as raw keys.
+
+### 2. Settle terminology before translating (once per language)
+
+Consistency comes from the glossary, so build it before any bulk translation. See
+[references/glossary.md](references/glossary.md).
+
+1. `pdx-translate terms --lang german` lists mod terms (Arcane Council, Magic Gate,
+   …) and `$placeholders$` used as adjectives before nouns (such as `$orcish$`).
+2. For each term, run `pdx-translate lookup --lang german "<term>"`. It shows how
+   the game translates similar words and how the mod translates the term today,
+   which is often several different ways.
+3. Choose one translation per term and write it to `translation/glossary/<lang>.yml`.
+   Add `avoid:` for the variants that are wrong.
+4. **Show the user the glossary before bulk translation.** Mod-specific names are
+   creative decisions that belong to them.
+
+### 3. Translate in batches
+
+Repeat until `context` reports nothing left:
+
+```
+pdx-translate context --lang german --next 20          # missing / untranslated / stale
+pdx-translate context --lang german --next 20 --include-legacy   # also redo old DeepL lines
+pdx-translate context --lang german --file gate_laws --all       # a whole file, any status
+```
+
+Read the whole batch, then write **one** JSON object holding every key in it, save
+it to a scratch file, and apply it:
+
+```
+pdx-translate apply --lang german --input batch.json
+```
+
+`apply` rejects translations that have errors (broken markup) and names the
+problem. Fix those keys and apply only them again. Warnings (`glossary`, `length`)
+are written anyway, but read them and fix any that are real.
+
+A batch's context lists, in order of authority:
+
+1. **Glossary (binding)**: use exactly these translations.
+2. **Game terminology**: how the game translates names that appear in the batch.
+   Use the game's word unless the glossary says otherwise.
+3. **What the references show in game**: the text each `$key$` and `[concept]`
+   turns into, in both languages. Build sentences around it.
+4. Per key: **same kind of key in the game**. Keys of the same shape, such as
+   `state_building_*_max_level_add`, must follow the game's pattern exactly.
+5. Per key: **similar texts in the game**. These show the phrasing and register to
+   aim for.
+6. **Current**: the existing translation. For `legacy-mt` keys, keep only what is
+   correct.
+7. **Already translated nearby**: stay consistent with it.
+
+### 4. Finish
+
+```
+pdx-translate validate --lang german
+pdx-translate validate --format html --out translation-report.html
+```
+
+Give the user the HTML report and say what is left (counts per status).
+
+## Translation rules
+
+Full details are in [references/markup.md](references/markup.md) and the
+language's style guide in [references/style/](references/style/).
+
+- Keep every `$key$`, `$VALUE|format$`, `[Scripted.Expression]`, `@icon!`,
+  `#format …#!` and `\n` exactly as in the source. Change only the words around them.
+- Grammar beats word order. When a placeholder or concept has to be declined:
+  - write `[Concept('concept_x', 'declined form')]` instead of `[concept_x]`;
+  - for a `$key$` listed under `placeholders` in the glossary, write one of its
+    declined forms in its place.
+
+  Never put a placeholder in a spot where it breaks the sentence, such as
+  `"$elven$ Die Vorherrschaft …"`.
+- Do not translate proper names (places, characters, mod brand names) unless the
+  glossary says so. Fantasy names stay as they are.
+- Use typographic quotes for the language (German `„…“`, Chinese `“…”`). Escape a
+  straight quote as `\"`. A real line break is not allowed; write `\n`.
+- Match the length of the source. Names, buttons and modifiers have little space.
+- When unsure how the game words something, run `lookup` instead of guessing.
+
+## References
+
+- [references/workflow.md](references/workflow.md): project setup, CI, retranslating after source changes, the marker format
+- [references/glossary.md](references/glossary.md): glossary file format and how to choose terms
+- [references/markup.md](references/markup.md): Paradox localization markup and what each check means
+- [references/style/](references/style/): style guides per language, derived from the game's translations
