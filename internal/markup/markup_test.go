@@ -69,3 +69,12 @@ func TestReferences(t *testing.T) {
 		t.Error("unescaped quotes")
 	}
 }
+
+func TestScriptedFormatIgnored(t *testing.T) {
+	source := Parse("Unexplored in [GetPlayer.GetAdjectiveNoFlag] [Concept('concept_state','$concept_states|q$')]")
+	target := Parse("Unerkundet in [GetPlayer.GetAdjectiveNoFlag|l]en [Concept('concept_state','Staaten')|U]")
+
+	if missing, extra := Diff(source.Scripted, target.Scripted); len(missing)+len(extra) > 0 {
+		t.Errorf("format suffix counted as a change: missing %v, extra %v", missing, extra)
+	}
+}

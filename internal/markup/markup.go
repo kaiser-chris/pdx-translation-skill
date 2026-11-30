@@ -99,9 +99,17 @@ func scriptedSpans(text string) [][2]int {
 	return spans
 }
 
+// formatSuffix is a trailing format such as |l, |U or |0v. It only changes
+// how the value is shown, and translations add or change it for grammar
+// ([X.GetAdjective|l]en), so it is not part of the comparison.
+var formatSuffix = regexp.MustCompile(`\|[A-Za-z0-9+=%.-]*\]$`)
+
 // NormalizeScripted replaces quoted texts in a [ ... ] expression that are
-// not identifiers, such as the shown text of Concept('concept_x', 'text').
+// not identifiers, such as the shown text of Concept('concept_x', 'text'),
+// and drops a trailing format.
 func NormalizeScripted(expression string) string {
+	expression = formatSuffix.ReplaceAllString(expression, "]")
+
 	return quotedPattern.ReplaceAllStringFunc(expression, func(quoted string) string {
 		if identifier.MatchString(quoted[1 : len(quoted)-1]) {
 			return quoted
