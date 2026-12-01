@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"regexp"
 
-	"github.com/kaiser-chris/pdx-translate/internal/check"
-	"github.com/kaiser-chris/pdx-translate/internal/output"
-	"github.com/kaiser-chris/pdx-translate/internal/project"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/check"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/output"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/project"
 )
 
 func runValidate(args []string) int {

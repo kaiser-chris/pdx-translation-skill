@@ -9,11 +9,11 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/kaiser-chris/pdx-translate/internal/glossary"
-	"github.com/kaiser-chris/pdx-translate/internal/markup"
-	"github.com/kaiser-chris/pdx-translate/internal/modloc"
-	"github.com/kaiser-chris/pdx-translate/internal/project"
-	"github.com/kaiser-chris/pdx-translate/internal/state"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/glossary"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/markup"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/modloc"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/project"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/state"
 )
 
 // Severity of an issue.

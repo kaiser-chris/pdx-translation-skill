@@ -16,13 +16,23 @@ which source text each translation was made from.
 
 ## Running the tool
 
-Run the wrapper from this skill's folder. It builds the Go binary on first use and
-whenever the sources change (Go 1.26+ must be on PATH):
+Run the wrapper from this skill's folder:
 
 ```
 <skill>/scripts/pdx-translate <command> [flags]       # bash / Git Bash
 <skill>/scripts/pdx-translate.ps1 <command> [flags]   # PowerShell
 ```
+
+The wrapper needs the `pdx-translate` binary. Get it from the
+[releases page](https://github.com/kaiser-chris/pdx-translation-skill/releases):
+download the archive for the system (Windows, Linux, macOS Apple silicon or
+Intel) and unzip `pdx-translate` into `<skill>/bin/`, or anywhere on PATH.
+Building it is optional: when Go 1.26+ is installed, the wrapper builds the
+binary from source instead and rebuilds it whenever the sources change.
+
+If the wrapper reports that `pdx-translate` is not installed, tell the user to
+download it from the releases page; don't try to install Go for them.
+`pdx-translate version` shows which version is in use.
 
 Run it from the mod's repository. It finds `pdx-translate.json` in the working
 folder or a folder above it. `<command> -h` lists the flags.

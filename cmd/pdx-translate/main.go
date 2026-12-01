@@ -27,9 +27,17 @@ var commands = map[string]command{
 	"glossary": {"show the game and mod glossary, create the mod glossary, add terms", runGlossary},
 }
 
+// version is set by release builds with -ldflags "-X main.version=1.2.3".
+var version = "dev"
+
 func main() {
 	if len(os.Args) < 2 || os.Args[1] == "help" || os.Args[1] == "-h" || os.Args[1] == "--help" {
 		usage()
+		os.Exit(0)
+	}
+
+	if os.Args[1] == "version" || os.Args[1] == "--version" {
+		fmt.Println("pdx-translate " + version)
 		os.Exit(0)
 	}
 
@@ -44,7 +52,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Println("pdx-translate: context-aware translation of Paradox mod localization")
+	fmt.Println("pdx-translate " + version + ": context-aware translation of Paradox mod localization")
 	fmt.Println()
 	fmt.Println("usage: pdx-translate <command> [flags]   (pdx-translate <command> -h for flags)")
 	fmt.Println()

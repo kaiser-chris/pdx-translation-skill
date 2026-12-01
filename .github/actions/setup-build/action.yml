@@ -1,0 +1,12 @@
+name: Set up the build
+description: >
+  Installs the Go version from go.mod, with its module and build caches.
+  pdx-translate is pure Go, so nothing else is needed on any runner.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v7.1.0
+      with:
+        go-version-file: go.mod
+        cache: true

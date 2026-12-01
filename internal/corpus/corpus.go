@@ -13,7 +13,7 @@ import (
 
 	"github.com/kaiser-chris/pdx-parser-go/localization"
 
-	"github.com/kaiser-chris/pdx-translate/internal/markup"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/markup"
 )
 
 // Pair is one key in both languages.

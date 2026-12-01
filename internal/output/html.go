@@ -6,8 +6,8 @@ import (
 	"io"
 	"time"
 
-	"github.com/kaiser-chris/pdx-translate/internal/check"
-	"github.com/kaiser-chris/pdx-translate/internal/state"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/check"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/state"
 )
 
 // ValidateHTML writes a validation as a self-contained HTML report that can

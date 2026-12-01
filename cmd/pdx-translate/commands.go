@@ -11,11 +11,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kaiser-chris/pdx-translate/internal/corpus"
-	"github.com/kaiser-chris/pdx-translate/internal/markup"
-	"github.com/kaiser-chris/pdx-translate/internal/project"
-	"github.com/kaiser-chris/pdx-translate/internal/state"
-	"github.com/kaiser-chris/pdx-translate/internal/translate"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/corpus"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/markup"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/project"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/state"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/translate"
 )
 
 func openLanguage(configPath, language string) (*project.Project, int) {

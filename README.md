@@ -25,14 +25,37 @@ lets a language model translate whole batches, with:
   and marks lines with source and output hashes. Lines edited by people are then
   detected and never overwritten.
 
-## Build
+## Install
+
+Download the archive for your system from the
+[releases page](https://github.com/kaiser-chris/pdx-translation-skill/releases)
+and unzip `pdx-translate` into this folder's `bin/` (or anywhere on PATH):
+
+| System | Archive |
+|---|---|
+| Windows | `pdx-translate_<version>_windows_amd64.zip` |
+| Linux | `pdx-translate_<version>_linux_amd64.zip` |
+| macOS (Apple silicon) | `pdx-translate_<version>_darwin_arm64.zip` |
+| macOS (Intel) | `pdx-translate_<version>_darwin_amd64.zip` |
+
+The wrappers `scripts/pdx-translate` (bash) and `scripts/pdx-translate.ps1`
+(PowerShell) use that binary.
+
+### Building from source (optional)
+
+With Go 1.26+ installed, the wrappers build the binary themselves on first use
+and whenever the sources change. To build it by hand:
 
 ```
 go build -o bin/pdx-translate.exe ./cmd/pdx-translate
 ```
 
-The wrappers `scripts/pdx-translate` (bash) and `scripts/pdx-translate.ps1` build
-on first use.
+## Releases
+
+The `Check` workflow vets, tests and builds every push and pull request on
+Linux, Windows and macOS. A release is started by hand from the Actions tab
+(`Release`, choosing patch, minor or major): it builds for Windows, Linux and
+macOS (arm64 and amd64), tags the version and publishes the archives.
 
 ## Use
 
@@ -54,10 +77,17 @@ The full workflow is in [SKILL.md](SKILL.md) and [references/](references/).
 
 ## As a Claude Code skill
 
-Link this folder into your skills folder, for example on Windows:
+Clone this repository into your skills folder and add the release binary to its
+`bin/` folder:
 
 ```
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\pdx-translate" -Target "D:\Development\projects\victoria3\pdx-translate"
+git clone https://github.com/kaiser-chris/pdx-translation-skill "$HOME/.claude/skills/pdx-translate"
+```
+
+Or link an existing checkout there, for example on Windows:
+
+```
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\pdx-translate" -Target "<path to the checkout>"
 ```
 
 Parsing is done by [pdx-parser-go](https://github.com/kaiser-chris/pdx-parser-go).

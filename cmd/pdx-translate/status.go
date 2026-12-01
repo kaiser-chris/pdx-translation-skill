@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/kaiser-chris/pdx-translate/internal/config"
-	"github.com/kaiser-chris/pdx-translate/internal/glossary"
-	"github.com/kaiser-chris/pdx-translate/internal/project"
-	"github.com/kaiser-chris/pdx-translate/internal/state"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/config"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/glossary"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/project"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/state"
 )
 
 func runInit(args []string) int {

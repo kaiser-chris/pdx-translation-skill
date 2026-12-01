@@ -2,8 +2,8 @@
 package state
 
 import (
-	"github.com/kaiser-chris/pdx-translate/internal/markup"
-	"github.com/kaiser-chris/pdx-translate/internal/modloc"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/markup"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/modloc"
 )
 
 // Status is where the translation of a key stands.

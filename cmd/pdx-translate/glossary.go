@@ -7,8 +7,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/kaiser-chris/pdx-translate/internal/glossary"
-	"github.com/kaiser-chris/pdx-translate/internal/project"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/glossary"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/project"
 )
 
 const glossaryUsage = `usage: pdx-translate glossary <show|init|add> [flags]

@@ -10,11 +10,11 @@ import (
 	"github.com/kaiser-chris/pdx-parser-go/folders"
 	"github.com/kaiser-chris/pdx-parser-go/localization"
 
-	"github.com/kaiser-chris/pdx-translate/glossaries"
-	"github.com/kaiser-chris/pdx-translate/internal/config"
-	"github.com/kaiser-chris/pdx-translate/internal/corpus"
-	"github.com/kaiser-chris/pdx-translate/internal/glossary"
-	"github.com/kaiser-chris/pdx-translate/internal/modloc"
+	"github.com/kaiser-chris/pdx-translation-skill/glossaries"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/config"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/corpus"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/glossary"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/modloc"
 )
 
 // Project is a loaded translation project.

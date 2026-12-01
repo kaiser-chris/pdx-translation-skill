@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kaiser-chris/pdx-translate/glossaries"
+	"github.com/kaiser-chris/pdx-translation-skill/glossaries"
 )
 
 func parse(t *testing.T, text, origin string) *Glossary {

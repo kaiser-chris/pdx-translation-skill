@@ -10,8 +10,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/kaiser-chris/pdx-translate/internal/check"
-	"github.com/kaiser-chris/pdx-translate/internal/state"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/check"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/state"
 )
 
 // Filter narrows the issues a report lists. Summaries count everything.

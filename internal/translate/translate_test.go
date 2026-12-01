@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kaiser-chris/pdx-translate/internal/check"
-	"github.com/kaiser-chris/pdx-translate/internal/project"
-	"github.com/kaiser-chris/pdx-translate/internal/state"
-	"github.com/kaiser-chris/pdx-translate/internal/translate"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/check"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/project"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/state"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/translate"
 )
 
 // copyProject copies the test project to a temporary folder, since apply

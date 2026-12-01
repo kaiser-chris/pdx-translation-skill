@@ -1,0 +1,174 @@
+name: Release
+
+# Releases a new version, started by hand from the Actions tab:
+#
+#   1. works out the version from the latest release tag (0.1.0 when there is
+#      none yet) and the part of it to increase,
+#   2. vets, tests and builds on Linux, Windows and macOS, with the version
+#      built into the binary (pdx-translate version),
+#   3. tags the commit and pushes the tag,
+#   4. creates the GitHub release with the builds attached.
+#
+# Nothing is tagged or published unless every build passes. The version lives
+# only in the tag and the binaries, so no commit is needed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: Part of the version to increase
+        type: choice
+        options: [ patch, minor, major ]
+        default: minor
+
+permissions:
+  contents: write
+
+# Two releases at once would work out the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      previous-tag: ${{ steps.version.outputs.previous-tag }}
+      next: ${{ steps.version.outputs.next }}
+
+    steps:
+      - name: Only release from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Releases are made from main, not ${{ github.ref_name }}."
+          exit 1
+
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The whole history, for the tags.
+          fetch-depth: 0
+
+      - name: Work out the version
+        id: version
+        run: .github/scripts/next-version.sh "${{ inputs.increment }}" | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    name: build (${{ matrix.os }}, ${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-latest, os: linux, arch: amd64, binary: pdx-translate }
+          - { runner: windows-latest, os: windows, arch: amd64, binary: pdx-translate.exe }
+          # Apple silicon is built and tested natively; Intel Macs get a cross
+          # build from the same runner, which Go does without any extra tools.
+          - { runner: macos-latest, os: darwin, arch: arm64, binary: pdx-translate }
+          - { runner: macos-latest, os: darwin, arch: amd64, binary: pdx-translate }
+
+    env:
+      VERSION: ${{ needs.version.outputs.next }}
+      ARCHIVE: pdx-translate_${{ needs.version.outputs.next }}_${{ matrix.os }}_${{ matrix.arch }}.zip
+      GOOS: ${{ matrix.os }}
+      GOARCH: ${{ matrix.arch }}
+      CGO_ENABLED: "0"
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: ./.github/actions/setup-build
+
+      - name: Vet
+        run: go vet ./...
+
+      # A cross build cannot run its tests; the native build of the same
+      # runner has already run them.
+      - name: Test
+        if: matrix.os != 'darwin' || matrix.arch == 'arm64'
+        run: go test ./...
+
+      - name: Build
+        shell: bash
+        run: go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o "dist/${{ matrix.binary }}" ./cmd/pdx-translate
+
+      - name: Add the read-me
+        shell: bash
+        run: cp README.md dist/README.md
+
+      - name: Package (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: cd dist && zip -r "../$ARCHIVE" .
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist\* -DestinationPath $env:ARCHIVE
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ env.ARCHIVE }}
+          path: ${{ env.ARCHIVE }}
+          if-no-files-found: error
+
+  release:
+    needs: [ version, build ]
+    runs-on: ubuntu-latest
+
+    env:
+      VERSION: ${{ needs.version.outputs.next }}
+      PREVIOUS_TAG: ${{ needs.version.outputs.previous-tag }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The history since the last release, for the release notes.
+          fetch-depth: 0
+
+      - name: Tag the version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag --annotate "$VERSION" --message "Release $VERSION" "$GITHUB_SHA"
+          git push origin "refs/tags/$VERSION"
+
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: pdx-translate_*
+          path: dist
+          merge-multiple: true
+
+      - name: Write the release notes
+        run: |
+          if [ -n "$PREVIOUS_TAG" ]; then
+            range="$PREVIOUS_TAG..$GITHUB_SHA"
+          else
+            range="$GITHUB_SHA"
+          fi
+
+          {
+            echo "Released a new version of **pdx-translate**."
+            echo
+            echo "Download the archive for your system, unzip it and put \`pdx-translate\` into the skill's \`bin\` folder or on your PATH."
+            echo
+            echo "| System | Archive |"
+            echo "|---|---|"
+            echo "| Windows | \`pdx-translate_${VERSION}_windows_amd64.zip\` |"
+            echo "| Linux | \`pdx-translate_${VERSION}_linux_amd64.zip\` |"
+            echo "| macOS (Apple silicon) | \`pdx-translate_${VERSION}_darwin_arm64.zip\` |"
+            echo "| macOS (Intel) | \`pdx-translate_${VERSION}_darwin_amd64.zip\` |"
+            echo
+            echo "### Changes"
+            git log "$range" --no-merges --pretty=format:'- %s'
+            echo
+          } > notes.md
+
+          cat notes.md
+
+      - name: Create the release
+        run: |
+          gh release create "$VERSION" dist/*.zip \
+            --title "$VERSION" \
+            --notes-file notes.md \
+            --verify-tag

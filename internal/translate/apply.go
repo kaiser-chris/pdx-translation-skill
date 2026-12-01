@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kaiser-chris/pdx-translate/internal/check"
-	"github.com/kaiser-chris/pdx-translate/internal/modloc"
-	"github.com/kaiser-chris/pdx-translate/internal/project"
-	"github.com/kaiser-chris/pdx-translate/internal/state"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/check"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/modloc"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/project"
+	"github.com/kaiser-chris/pdx-translation-skill/internal/state"
 )
 
 // ApplyOptions control what apply may do.

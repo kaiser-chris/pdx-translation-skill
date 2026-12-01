@@ -1,14 +1,34 @@
 #!/usr/bin/env bash
-# Runs pdx-translate, building it first when the binary is missing or older
-# than any source file. Needs Go on PATH.
+# Runs pdx-translate. Uses, in this order:
+#   1. a binary built from source, rebuilt when Go is installed and a source
+#      file is newer than it;
+#   2. a release binary put into the skill's bin folder;
+#   3. pdx-translate on PATH.
+# Release binaries: https://github.com/kaiser-chris/pdx-translation-skill/releases
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 bin="$root/bin/pdx-translate"
 case "$(uname -s 2>/dev/null)" in MINGW*|MSYS*|CYGWIN*) bin="$bin.exe" ;; esac
 
-if [ ! -x "$bin" ] || [ -n "$(find "$root/cmd" "$root/internal" "$root/glossaries" "$root/go.mod" "$root/go.sum" -newer "$bin" -print -quit 2>/dev/null)" ]; then
-  (cd "$root" && go build -o "$bin" ./cmd/pdx-translate) >&2
+if command -v go >/dev/null 2>&1 && [ -f "$root/go.mod" ]; then
+  if [ ! -x "$bin" ] || [ -n "$(find "$root/cmd" "$root/internal" "$root/glossaries" "$root/go.mod" "$root/go.sum" -newer "$bin" -print -quit 2>/dev/null)" ]; then
+    (cd "$root" && go build -o "$bin" ./cmd/pdx-translate) >&2
+  fi
 fi
 
-exec "$bin" "$@"
+if [ -x "$bin" ]; then
+  exec "$bin" "$@"
+fi
+
+if command -v pdx-translate >/dev/null 2>&1; then
+  exec pdx-translate "$@"
+fi
+
+cat >&2 <<'EOF'
+pdx-translate is not installed. Download the archive for your system from
+  https://github.com/kaiser-chris/pdx-translation-skill/releases
+and unzip pdx-translate into the skill's bin folder (or anywhere on PATH).
+With Go 1.26+ installed, this script builds it from source instead.
+EOF
+exit 127

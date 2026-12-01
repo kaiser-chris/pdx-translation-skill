@@ -1,4 +1,4 @@
-module github.com/kaiser-chris/pdx-translate
+module github.com/kaiser-chris/pdx-translation-skill
 
 go 1.26.5
 
