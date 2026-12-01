@@ -64,7 +64,7 @@ In a mod repository:
 ```
 pdx-translate init --lang german,simp_chinese --game "E:/SteamLibrary/steamapps/common/Victoria 3"
 pdx-translate validate                                   # compact text for an LLM
-pdx-translate validate --format html                     # translation-report.html for people
+pdx-translate validate --format html                     # translation/translation-report.html for people
 pdx-translate glossary init --lang german                # create the mod glossary
 pdx-translate terms --lang german                        # glossary candidates
 pdx-translate glossary add --lang german --source Supremacy --target Vorherrschaft

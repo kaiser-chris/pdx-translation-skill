@@ -11,9 +11,13 @@ import (
 	"path/filepath"
 )
 
-// FileName is the name of the project file, looked up from the working
-// directory upwards.
+// FileName is the name of the project file. It is looked up from the working
+// directory upwards, in each folder and in its translation/ subfolder.
 const FileName = "pdx-translate.json"
+
+// Folder is the subfolder of a mod repository that holds the project file,
+// the glossaries and the report.
+const Folder = "translation"
 
 // Config is a translation project.
 type Config struct {
@@ -48,7 +52,8 @@ type Config struct {
 	Dir string `json:"-"`
 }
 
-// Find looks for the project file from start upwards.
+// Find looks for the project file from start upwards. In each folder, the
+// file itself wins over one in the folder's translation/ subfolder.
 func Find(start string) (string, error) {
 	dir, err := filepath.Abs(start)
 	if err != nil {
@@ -56,14 +61,15 @@ func Find(start string) (string, error) {
 	}
 
 	for {
-		candidate := filepath.Join(dir, FileName)
-		if _, err := os.Stat(candidate); err == nil {
-			return candidate, nil
+		for _, candidate := range []string{filepath.Join(dir, FileName), filepath.Join(dir, Folder, FileName)} {
+			if _, err := os.Stat(candidate); err == nil {
+				return candidate, nil
+			}
 		}
 
 		parent := filepath.Dir(dir)
 		if parent == dir {
-			return "", fmt.Errorf("no %s found in %s or any folder above; create one with: pdx-translate init", FileName, start)
+			return "", fmt.Errorf("no %s found in %s or any folder above (or their %s/ folders); create one with: pdx-translate init", FileName, start, Folder)
 		}
 
 		dir = parent
@@ -102,7 +108,7 @@ func Load(path string) (*Config, error) {
 	}
 
 	if config.Glossary == "" {
-		config.Glossary = "translation/glossary"
+		config.Glossary = DefaultGlossary(config.Dir)
 	}
 
 	return config, nil
@@ -128,6 +134,16 @@ func (c *Config) HasLanguage(language string) bool {
 	return false
 }
 
+// DefaultGlossary is the glossary folder of a project file in dir: glossary/
+// next to a file in translation/, translation/glossary/ otherwise.
+func DefaultGlossary(dir string) string {
+	if filepath.Base(dir) == Folder {
+		return "glossary"
+	}
+
+	return Folder + "/glossary"
+}
+
 // Default is the project file init writes.
 func Default() *Config {
 	return &Config{
@@ -136,7 +152,7 @@ func Default() *Config {
 		Languages:    []string{"german"},
 		Game:         "",
 		References:   nil,
-		Glossary:     "translation/glossary",
+		Glossary:     Folder + "/glossary",
 	}
 }
 
@@ -148,4 +164,14 @@ func (c *Config) Write(path string) error {
 	}
 
 	return os.WriteFile(path, append(data, '\n'), 0o644)
+}
+
+// Name is the name of the mod repository: the project file's folder, or the
+// folder above it when the file is in translation/.
+func (c *Config) Name() string {
+	if filepath.Base(c.Dir) == Folder {
+		return filepath.Base(filepath.Dir(c.Dir))
+	}
+
+	return filepath.Base(c.Dir)
 }

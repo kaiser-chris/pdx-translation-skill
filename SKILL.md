@@ -34,12 +34,13 @@ If the wrapper reports that `pdx-translate` is not installed, tell the user to
 download it from the releases page; don't try to install Go for them.
 `pdx-translate version` shows which version is in use.
 
-Run it from the mod's repository. It finds `pdx-translate.json` in the working
-folder or a folder above it. `<command> -h` lists the flags.
+Run it from anywhere in the mod's repository. It finds `pdx-translate.json` in the
+working folder or a folder above it, or in their `translation/` subfolder, where
+`init` puts it. `<command> -h` lists the flags.
 
 | Command | Use it to |
 |---|---|
-| `init` | create `pdx-translate.json` and an empty mod glossary (once per mod) |
+| `init` | create `translation/pdx-translate.json` and an empty mod glossary (once per mod) |
 | `validate` | check everything; default output is compact text for you, `--format html` writes a report for people |
 | `status` | count keys per status, `--list missing,stale` to name them |
 | `terms` | find mod terms and adjective placeholders that need glossary entries |
@@ -148,7 +149,7 @@ A batch's context lists, in order of authority:
 
 ```
 pdx-translate validate --lang german
-pdx-translate validate --format html --out translation-report.html
+pdx-translate validate --format html                 # translation/translation-report.html
 ```
 
 Give the user the HTML report and say what is left (counts per status).

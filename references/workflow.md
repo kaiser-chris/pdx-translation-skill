@@ -2,19 +2,35 @@
 
 ## Project file
 
-`pdx-translate init --lang german,simp_chinese --game "<Victoria 3 folder>" --references cmf,etf`
-writes `pdx-translate.json` in the mod repository:
+`pdx-translate init --lang german,simp_chinese --game "<Victoria 3 folder>" --references cmf,etf`,
+run in the mod repository, creates its `translation/` folder:
+
+```
+translation/
+  pdx-translate.json        the project file
+  glossary/<language>.yml   the mod glossaries
+  translation-report.html   written by validate --format html
+```
 
 ```json
 {
-  "mod": "mod",
+  "mod": "../mod",
   "base_language": "english",
   "languages": ["german", "simp_chinese", "korean"],
   "game": "E:/SteamLibrary/steamapps/common/Victoria 3",
-  "references": ["cmf", "etf"],
-  "glossary": "translation/glossary"
+  "references": ["../cmf", "../etf"],
+  "glossary": "glossary"
 }
 ```
+
+Paths in the file are relative to the file's own folder. `init` takes them
+relative to the folder it runs in and converts them. With `init --root`, the
+project file goes into the repository root instead, with `glossary` defaulting
+to `translation/glossary`.
+
+The tool finds the project file from the working folder upwards, checking each
+folder and its `translation/` subfolder, so every command works from anywhere in
+the repository. `--config <path>` names a file directly.
 
 - `mod`: the folder that holds `localization/`.
 - `languages`: the languages this tool maintains. Other languages, such as those

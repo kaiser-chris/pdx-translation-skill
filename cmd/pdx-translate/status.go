@@ -21,36 +21,64 @@ func runInit(args []string) int {
 	languages := flags.String("lang", "german", "target languages, comma separated")
 	game := flags.String("game", "", "the Victoria 3 install folder")
 	references := flags.String("references", "", "reference mod folders, comma separated")
+	root := flags.Bool("root", false, "write "+config.FileName+" into this folder instead of "+config.Folder+"/")
 	flags.Parse(args)
 
-	if _, err := os.Stat(config.FileName); err == nil {
-		return fail("%s already exists", config.FileName)
+	for _, existing := range []string{config.FileName, filepath.Join(config.Folder, config.FileName)} {
+		if _, err := os.Stat(existing); err == nil {
+			return fail("%s already exists", existing)
+		}
 	}
 
-	cfg := config.Default()
-	cfg.Mod = *mod
-	cfg.Languages = splitList(*languages)
-	cfg.Game = *game
-	cfg.References = splitList(*references)
+	dir := config.Folder
+	if *root {
+		dir = "."
+	}
 
-	if err := cfg.Write(config.FileName); err != nil {
+	// Paths in the project file are relative to its folder; the flags are
+	// relative to this one.
+	relative := func(path string) string {
+		if path == "" || filepath.IsAbs(path) || *root {
+			return path
+		}
+
+		return filepath.ToSlash(filepath.Join("..", path))
+	}
+
+	absDir, err := filepath.Abs(dir)
+	if err != nil {
 		return fail("%v", err)
 	}
 
-	if err := os.MkdirAll(cfg.Glossary, 0o755); err != nil {
+	cfg := config.Default()
+	cfg.Mod = relative(*mod)
+	cfg.Languages = splitList(*languages)
+	cfg.Game = relative(*game)
+	cfg.Glossary = config.DefaultGlossary(absDir)
+	for _, reference := range splitList(*references) {
+		cfg.References = append(cfg.References, relative(reference))
+	}
+
+	glossaryDir := filepath.Join(dir, cfg.Glossary)
+	if err := os.MkdirAll(glossaryDir, 0o755); err != nil {
+		return fail("%v", err)
+	}
+
+	path := filepath.Join(dir, config.FileName)
+	if err := cfg.Write(path); err != nil {
 		return fail("%v", err)
 	}
 
 	for _, language := range cfg.Languages {
-		path := filepath.Join(cfg.Glossary, language+".yml")
-		if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
-			if err := os.WriteFile(path, []byte(glossary.Template(language)), 0o644); err != nil {
+		file := filepath.Join(glossaryDir, language+".yml")
+		if _, err := os.Stat(file); errors.Is(err, os.ErrNotExist) {
+			if err := os.WriteFile(file, []byte(glossary.Template(language)), 0o644); err != nil {
 				return fail("%v", err)
 			}
 		}
 	}
 
-	fmt.Printf("created %s and glossaries in %s\n", config.FileName, cfg.Glossary)
+	fmt.Printf("created %s and glossaries in %s\n", filepath.ToSlash(path), filepath.ToSlash(glossaryDir))
 
 	return 0
 }

@@ -5,7 +5,7 @@ Every batch and every `validate` run uses two glossaries per language, merged:
 | Layer | File | Holds | Who changes it |
 |---|---|---|---|
 | game | `glossaries/victoria3/<language>.yml` in this skill, built into the binary | The game's own words for its concepts, taken from Paradox's translation | Improved here, for all mods |
-| mod | `<glossary folder>/<language>.yml` in the mod (default `translation/glossary`) | The mod's own terms, style notes and declinable placeholders | The mod |
+| mod | `<glossary folder>/<language>.yml` in the mod (default `translation/glossary`, next to `translation/pdx-translate.json`) | The mod's own terms, style notes and declinable placeholders | The mod |
 
 A mod entry with the same `source` as a game entry replaces it. Notes of both
 are shown, game notes first. `pdx-translate glossary show` prints the merged

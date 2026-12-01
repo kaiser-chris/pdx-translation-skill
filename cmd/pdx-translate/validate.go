@@ -17,7 +17,7 @@ func runValidate(args []string) int {
 	flags := flag.NewFlagSet("validate", flag.ExitOnError)
 	configPath := flags.String("config", "", "project file (default: pdx-translate.json in this folder or above)")
 	format := flags.String("format", "llm", "llm: compact text for language models; html: report for people; json")
-	out := flags.String("out", "", "file to write to (html default: translation-report.html)")
+	out := flags.String("out", "", "file to write to (html default: translation-report.html next to the project file)")
 	language := flags.String("lang", "all", "language to check, or all")
 	noBase := flags.Bool("no-base", false, "skip the checks of the base language itself")
 	file := flags.String("file", "", "only files whose path contains this")
@@ -67,7 +67,7 @@ func runValidate(args []string) int {
 	writer := os.Stdout
 	path := *out
 	if *format == "html" && path == "" {
-		path = "translation-report.html"
+		path = p.Config.Resolve("translation-report.html")
 	}
 
 	if path != "" {
@@ -87,7 +87,7 @@ func runValidate(args []string) int {
 	case "json":
 		err = output.ValidateJSON(buffered, result, filter)
 	case "html":
-		err = output.ValidateHTML(buffered, result, "Translation report · "+filepath.Base(p.Config.Dir))
+		err = output.ValidateHTML(buffered, result, "Translation report · "+p.Config.Name())
 	default:
 		return fail("unknown format %q (llm, html, json)", *format)
 	}
