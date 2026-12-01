@@ -5,20 +5,22 @@
 # built into pdx-translate and layered under every mod's glossary; a mod
 # glossary entry with the same source replaces the entry here.
 #
-# The terms are the same as in the German game glossary. Targets are the
-# forms the game shows for the concept; forms are other forms the game itself
-# uses (mostly plurals). When in doubt, check with:
+# Targets are the names the game shows for its concepts. Forms are other words
+# the game itself uses for the same thing in its texts, found by checking how
+# every English line that uses a term is translated across all of the game's
+# localization files. When in doubt, check with:
 #   pdx-translate lookup --lang polish --game "<term>"
 #
 # Mismatches with this glossary are reported as info, not warnings: the game
 # itself is not fully consistent. No avoid lists yet: only add words there
 # that a native speaker has confirmed are wrong in every context.
 language: polish
+inflected: true
 
 notes:
   - Use the game's Polish vocabulary from the glossary; players know these words from the game's interface.
   - "Pop is zbiorowość (plural zbiorowości), as in the game."
-  - "Targets are in the nominative; decline them as the sentence needs. Declined forms count as matches only where the stem is unchanged, so a mismatch report on a correctly declined term can be ignored."
+  - "Targets are in the nominative; decline them as the sentence needs. The glossary check accepts other endings of each word (inflected: true), so declined terms count as matches."
   - "Concept names are capitalized only at the start of a sentence or label."
   - "Quotes are „…”; dashes are spaced en dashes ( – )."
 
@@ -73,6 +75,7 @@ terms:
     target: Dyskryminacja
   - source: Migration Attraction
     target: Atrakcyjność migracji
+    forms: [atrakcyjność]
   - source: Mass Migration
     target: Masowa migracja
     forms: [Masowe migracje]
@@ -83,8 +86,44 @@ terms:
   - source: Dependents
     source_forms: [Dependent]
     target: Osoby niesamodzielne
-    forms: [Osoba niesamodzielna]
+    forms: [Osoba niesamodzielna, osób niesamodzielnych]
     case_sensitive: true
+  - source: Acceptance
+    target: Akceptacja
+  - source: Assimilation
+    target: Asymilacja
+  - source: Conversion
+    target: Nawrócenie
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: Radykalizm
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: Lojaliści
+    forms: [Lojalista]
+    case_sensitive: true
+  - source: Employment
+    target: Zatrudnienie
+  - source: Workforce
+    target: Siła robocza
+  - source: Wealth
+    target: Zamożność
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: Umieralność
+    forms: [Wskaźnik umieralności]
+  - source: Famine
+    target: Klęska głodu
+    forms: [Klęski głodu, głód, głodu, głodem]
+  - source: Starvation
+    target: Głód
+    forms: [głodu, głodem]
+  - source: Slavery
+    target: Niewolnictwo
+  - source: Agitator
+    target: Agitator
 
   # Interest groups
   - source: Landowners
@@ -110,14 +149,17 @@ terms:
     target: Arystokraci
   - source: Capitalists
     target: Kapitaliści
+    forms: [kapitalist]
   - source: Clergymen
     target: Duchowni
   - source: Officers
     target: Oficerowie
+    forms: [oficer]
   - source: Bureaucrats
     target: Biurokraci
   - source: Engineers
     target: Inżynierowie
+    forms: [inżynier]
   - source: Academics
     target: Pracownicy akademiccy
   - source: Shopkeepers
@@ -128,6 +170,7 @@ terms:
     target: Operatorzy maszyn
   - source: Laborers
     target: Pracownicy fizyczni
+    forms: [robotni]
   - source: Farmers
     target: Rolnicy
   - source: Peasants
@@ -150,11 +193,12 @@ terms:
     forms: [Ustanów, Ustanowiono, Ustanawianie, ustanowić]
   - source: Repeal
     target: Uchylenie
-    forms: [Uchyl]
+    forms: [Uchyl, znieś, zniesieni]
   - source: Legitimacy
     target: Prawomocność
   - source: Authority
     target: Zwierzchnictwo
+    forms: [władz]
     case_sensitive: true
   - source: Bureaucracy
     target: Biurokracja
@@ -214,6 +258,38 @@ terms:
   - source: Political Lobby
     source_forms: [Political Lobbies]
     target: Lobby polityczne
+  - source: Government
+    target: Rząd
+  - source: Leader
+    target: Przywódca
+    forms: [Przywódcy]
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: Polityk
+    forms: [Politycy]
+  - source: Approval
+    target: Aprobata
+    note: interest group approval
+  - source: Popularity
+    target: Popularność
+  - source: Institution
+    target: Instytucja
+    forms: [Instytucje]
+    case_sensitive: true
+  - source: Amendment
+    target: Poprawka
+    forms: [Poprawki]
+  - source: Coup
+    target: Zamach stanu
+    forms: [Zamachy stanu]
+  - source: Revolt
+    target: Bunt
+    forms: [rewolt]
+    case_sensitive: true
+  - source: Civil War
+    target: Wojna domowa
+    forms: [Wojny domowe]
 
   # Economy
   - source: Goods
@@ -228,6 +304,7 @@ terms:
     forms: [Poziomy budynku]
   - source: Max Level
     target: poziom maksymalny
+    forms: [maksymalny poziom]
     note: "modifier names follow the game's pattern; check lookup --key \"_max_level_add$\""
   - source: Production Method
     target: Metoda produkcji
@@ -251,6 +328,7 @@ terms:
     target: Infrastruktura
   - source: Treasury
     target: Skarbiec
+    forms: [skarbca, skarbu]
   - source: Gold Reserves
     target: Rezerwy złota
   - source: Investment Pool
@@ -258,7 +336,7 @@ terms:
   - source: Company
     source_forms: [Companies]
     target: Firma
-    forms: [Firmy]
+    forms: [Firmy, kompani]
     case_sensitive: true
     note: a Victoria 3 company (the game concept)
   - source: Wage
@@ -266,7 +344,7 @@ terms:
     forms: [Wynagrodzenia]
   - source: Tariff
     target: Cło
-    forms: [Cła]
+    forms: [Cła, ceł]
   - source: Shortage
     target: Niedobór
     forms: [Niedobory]
@@ -290,6 +368,53 @@ terms:
   - source: GDP
     target: PKB
     case_sensitive: true
+  - source: Trade
+    target: Handel
+    case_sensitive: true
+  - source: Import
+    target: Import
+  - source: Export
+    target: Eksport
+  - source: Production
+    target: Produkcja
+    case_sensitive: true
+  - source: Consumption
+    target: Konsumpcja
+  - source: Productivity
+    target: Wydajność
+  - source: Revenue
+    target: Przychód
+  - source: Taxes
+    source_forms: [Tax]
+    target: Podatki
+    forms: [Podatek]
+    case_sensitive: true
+  - source: Taxation
+    target: Wpływy podatkowe
+    forms: [opodatkowani, podatk]
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: Dofinansowania
+    forms: [Dofinansowano, Dofinansuj]
+  - source: Debt
+    target: Dług
+  - source: Loan
+    target: Pożyczka
+    forms: [Pożyczki]
+  - source: Credit
+    target: Kredyt
+    case_sensitive: true
+  - source: Investment Level
+    target: Poziom inwestycji
+    forms: [Poziomy inwestycji]
+  - source: Prosperity
+    target: Koniunktura
+    forms: [dobrobyt]
+  - source: Devastation
+    target: Zniszczenie
+  - source: Harvest Condition
+    target: Warunek zbiorów
+    forms: [Warunki zbiorów]
 
   # Technology
   - source: Technology
@@ -299,6 +424,8 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: Rozpowszechnianie technologii
+  - source: Innovation
+    target: Innowacje
 
   # Diplomacy and states
   - source: State
@@ -327,7 +454,7 @@ terms:
     target: Wasal
   - source: Puppet
     target: Państwo marionetkowe
-    forms: [Państwa marionetkowe]
+    forms: [Państwa marionetkowe, marionet]
   - source: Protectorate
     target: Protektorat
   - source: Tributary
@@ -373,13 +500,83 @@ terms:
     target: Rozejm
   - source: Claim
     target: Roszczenie
-    forms: [Roszczenia]
+    forms: [Roszczenia, roszczeń]
     case_sensitive: true
   - source: Secession
     target: Secesja
     forms: [Secesje]
   - source: Liberty Desire
     target: Pragnienie wolności
+  - source: Country
+    source_forms: [Countries]
+    target: Państwo
+    forms: [Państwa]
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: Interes
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: Region strategiczny
+    forms: [Regiony strategiczne]
+  - source: Province
+    target: Prowincja
+    forms: [Prowincje]
+  - source: Colony
+    source_forms: [Colonies]
+    target: Kolonia
+    forms: [Kolonie]
+  - source: Colonization
+    target: Kolonizacja
+  - source: Princely State
+    target: Księstwo
+    forms: [Księstwa]
+  - source: Crown Land
+    target: Teren korony
+    forms: [Tereny korony]
+  - source: Sovereignty
+    target: Suwerenność
+  - source: Autonomy
+    target: Autonomia
+  - source: Recognition
+    target: Uznanie
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: Prestiż
+  - source: Alliance
+    target: Sojusz
+  - source: Ally
+    source_forms: [Allies]
+    target: Sojusznik
+    forms: [Sojusznicy]
+  - source: Rival
+    target: Rywal
+    case_sensitive: true
+  - source: Humiliation
+    target: Upokorzenie
+  - source: Tension
+    target: Napięcie
+    forms: [Napięcia]
+  - source: Power Projection
+    target: Projekcja siły
+  - source: Mandate
+    target: Dyrektywa
+    forms: [Dyrektywy, mandat]
+    case_sensitive: true
+    note: a power bloc mandate
+  - source: Principle
+    target: Zasada
+    forms: [Zasady]
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: Negocjacje
+  - source: Article
+    target: Artykuł
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -415,5 +612,42 @@ terms:
     target: Morale
   - source: Attrition
     target: Wyniszczenie
+  - source: General
+    target: Generał
+    case_sensitive: true
+  - source: Admiral
+    target: Admirał
+  - source: Battle
+    target: Bitwa
+    forms: [Bitwy]
+  - source: Front
+    target: Front
+    case_sensitive: true
+  - source: Ship
+    target: Okręt
+  - source: Supply
+    target: Zaopatrzenie
+    case_sensitive: true
+  - source: Supply Network
+    target: Sieć zaopatrzenia
+    forms: [Sieci zaopatrzenia]
+  - source: Casualties
+    target: Ofiary
+  - source: Theater
+    target: Teatr
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: Kwatera główna
+    forms: [Siedziba główna]
+  - source: Naval Invasion
+    target: Desant morski
+    forms: [Desanty morskie]
+  - source: Sea Node
+    target: Węzeł morski
+    forms: [Węzły morskie]
+  - source: Terrain
+    target: Teren
 
 placeholders: {}

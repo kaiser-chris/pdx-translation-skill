@@ -5,9 +5,10 @@
 # built into pdx-translate and layered under every mod's glossary; a mod
 # glossary entry with the same source replaces the entry here.
 #
-# The terms are the same as in the German game glossary. Targets are the
-# forms the game shows for the concept; forms are other forms the game itself
-# uses (mostly plurals). When in doubt, check with:
+# Targets are the names the game shows for its concepts. Forms are other words
+# the game itself uses for the same thing in its texts, found by checking how
+# every English line that uses a term is translated across all of the game's
+# localization files. When in doubt, check with:
 #   pdx-translate lookup --lang braz_por --game "<term>"
 #
 # Mismatches with this glossary are reported as info, not warnings: the game
@@ -34,10 +35,13 @@ terms:
     target: Estrato
   - source: Lower Strata
     target: Estratos Inferiores
+    forms: [estrato inferior]
   - source: Middle Strata
     target: Estratos Médios
+    forms: [estrato médio]
   - source: Upper Strata
     target: Estratos Superiores
+    forms: [estrato superior]
   - source: Standard of Living
     target: Padrão de Vida
   - source: Qualifications
@@ -82,6 +86,42 @@ terms:
     target: Dependentes
     forms: [Dependente]
     case_sensitive: true
+  - source: Acceptance
+    target: Aceitação
+  - source: Assimilation
+    target: Assimilação
+  - source: Conversion
+    target: Conversão
+    forms: [conversões]
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: Radicalismo
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: Lealistas
+    forms: [Lealista]
+    case_sensitive: true
+  - source: Employment
+    target: Contratação
+    forms: [emprego]
+  - source: Workforce
+    target: Mão de Obra
+  - source: Wealth
+    target: Condição Financeira
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: Mortalidade
+    forms: [Taxa de Mortalidade]
+  - source: Famine
+    target: Fome
+  - source: Starvation
+    target: Desnutrição
+  - source: Slavery
+    target: Escravidão
+  - source: Agitator
+    target: Incitante
 
   # Interest groups
   - source: Landowners
@@ -205,6 +245,33 @@ terms:
     source_forms: [Political Lobbies]
     target: Lobby Político
     forms: [Lobbies Políticos]
+  - source: Government
+    target: Governo
+  - source: Leader
+    target: Liderança
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: Político
+  - source: Approval
+    target: Aprovação
+    note: interest group approval
+  - source: Popularity
+    target: Popularidade
+  - source: Institution
+    target: Instituição
+    forms: [Instituições]
+    case_sensitive: true
+  - source: Amendment
+    target: Emenda
+  - source: Coup
+    target: Golpe
+  - source: Revolt
+    target: Revolta
+    case_sensitive: true
+  - source: Civil War
+    target: Guerra Civil
+    forms: [Guerras Civis]
 
   # Economy
   - source: Goods
@@ -227,6 +294,7 @@ terms:
     target: Rendimento
   - source: Construction
     target: Obras
+    forms: [Obra, construção]
     case_sensitive: true
   - source: Construction Sector
     target: Setor de Obras
@@ -274,6 +342,53 @@ terms:
   - source: GDP
     target: PIB
     case_sensitive: true
+  - source: Trade
+    target: Comércio
+    forms: [comercia]
+    case_sensitive: true
+  - source: Import
+    target: Importação
+    forms: [Importações, Importar]
+  - source: Export
+    target: Exportação
+    forms: [Exportações, Exportar]
+  - source: Production
+    target: Produção
+    case_sensitive: true
+  - source: Consumption
+    target: Consumo
+  - source: Productivity
+    target: Produtividade
+  - source: Revenue
+    target: Receita
+  - source: Taxes
+    source_forms: [Tax]
+    target: Impostos
+    forms: [Imposto]
+    case_sensitive: true
+  - source: Taxation
+    target: Tributação
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: Subsídios
+    forms: [Subsidiado, Subsidiar]
+  - source: Debt
+    target: Dívida
+  - source: Loan
+    target: Empréstimo
+  - source: Credit
+    target: Crédito
+    case_sensitive: true
+  - source: Investment Level
+    target: Nível de Investimento
+    forms: [Níveis de Investimento]
+  - source: Prosperity
+    target: Prosperidade
+  - source: Devastation
+    target: Devastação
+  - source: Harvest Condition
+    target: Condição de Colheita
+    forms: [Condições de Colheita]
 
   # Technology
   - source: Technology
@@ -282,6 +397,9 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: Propagação de Tecnologia
+  - source: Innovation
+    target: Inovação
+    forms: [inovações]
 
   # Diplomacy and states
   - source: State
@@ -293,6 +411,7 @@ terms:
     forms: [Regiões do Estado]
   - source: Incorporated
     target: Incorporado
+    forms: [incorporada]
   - source: Unincorporated
     target: Não Incorporado
   - source: Homeland
@@ -358,6 +477,74 @@ terms:
     forms: [Secessões]
   - source: Liberty Desire
     target: Desejo de Liberdade
+  - source: Country
+    source_forms: [Countries]
+    target: País
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: Interesse
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: Região Estratégica
+    forms: [Regiões Estratégicas]
+  - source: Province
+    target: Província
+  - source: Colony
+    source_forms: [Colonies]
+    target: Colônia
+  - source: Colonization
+    target: Colonização
+  - source: Princely State
+    target: Estado Principesco
+    forms: [Estados Principescos]
+  - source: Crown Land
+    target: Terra da Coroa
+    forms: [Terras da Coroa]
+  - source: Sovereignty
+    target: Soberania
+  - source: Autonomy
+    target: Autonomia
+  - source: Recognition
+    target: Reconhecimento
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: Prestígio
+  - source: Alliance
+    target: Aliança
+  - source: Ally
+    source_forms: [Allies]
+    target: Aliado
+  - source: Rival
+    target: Rival
+    forms: [Rivais]
+    case_sensitive: true
+  - source: Attitude
+    target: Postura
+  - source: Humiliation
+    target: Humilhação
+  - source: Tension
+    target: Tensão
+    forms: [Tensões]
+  - source: Power Projection
+    target: Demonstração de Poder
+  - source: Mandate
+    target: Mandato
+    case_sensitive: true
+    note: a power bloc mandate
+  - source: Principle
+    target: Princípio
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: Negociação
+    forms: [Negociações]
+  - source: Article
+    target: Artigo
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -392,5 +579,45 @@ terms:
     target: Moral
   - source: Attrition
     target: Atrito
+  - source: General
+    target: General
+    forms: [Generais]
+    case_sensitive: true
+  - source: Admiral
+    target: Almirante
+  - source: Battle
+    target: Batalha
+  - source: Front
+    target: Fronte
+    forms: [frente]
+    case_sensitive: true
+  - source: Ship
+    target: Navio
+  - source: Supply
+    target: Suprimentos
+    forms: [abastecimento]
+    case_sensitive: true
+  - source: Supply Network
+    target: Rede de Abastecimento
+    forms: [Redes de Abastecimento]
+  - source: Casualties
+    target: Baixas
+  - source: Theater
+    target: Teatro de Guerra
+    forms: [Teatros de Guerra]
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: Quartel-General
+    forms: [Sede, QG]
+  - source: Naval Invasion
+    target: Invasão Naval
+    forms: [Invasões Navais]
+  - source: Sea Node
+    target: Interseção Marítima
+    forms: [Interseções Marítimas]
+  - source: Terrain
+    target: Terreno
 
 placeholders: {}

@@ -5,9 +5,10 @@
 # built into pdx-translate and layered under every mod's glossary; a mod
 # glossary entry with the same source replaces the entry here.
 #
-# The terms are the same as in the German game glossary. Targets are the
-# forms the game shows for the concept; forms are other forms the game itself
-# uses (mostly plurals). When in doubt, check with:
+# Targets are the names the game shows for its concepts. Forms are other words
+# the game itself uses for the same thing in its texts, found by checking how
+# every English line that uses a term is translated across all of the game's
+# localization files. When in doubt, check with:
 #   pdx-translate lookup --lang korean --game "<term>"
 #
 # Mismatches with this glossary are reported as info, not warnings: the game
@@ -32,6 +33,7 @@ terms:
     target: 계층
   - source: Lower Strata
     target: 하위 계층
+    forms: [하류층]
   - source: Middle Strata
     target: 중위 계층
   - source: Upper Strata
@@ -71,6 +73,38 @@ terms:
     source_forms: [Dependent]
     target: 피부양 인구
     case_sensitive: true
+  - source: Acceptance
+    target: 수용도
+  - source: Assimilation
+    target: 융화
+  - source: Conversion
+    target: 개종
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: 급진주의
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: 충성파
+    case_sensitive: true
+  - source: Employment
+    target: 고용
+  - source: Workforce
+    target: 노동 종사자
+  - source: Wealth
+    target: 재산
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: 사망률
+  - source: Famine
+    target: 기근
+  - source: Starvation
+    target: 기아
+  - source: Slavery
+    target: 노예제
+  - source: Agitator
+    target: 선동가
 
   # Interest groups
   - source: Landowners
@@ -110,6 +144,7 @@ terms:
     target: 자영업자
   - source: Clerks
     target: 직원
+    forms: [서기]
   - source: Machinists
     target: 기계공
   - source: Laborers
@@ -118,6 +153,7 @@ terms:
     target: 농부
   - source: Peasants
     target: 소작농
+    forms: [농민]
   - source: Servicemen
     target: 군인
   - source: Slaves
@@ -140,6 +176,7 @@ terms:
     case_sensitive: true
   - source: Bureaucracy
     target: 행정력
+    forms: [관료]
   - source: Influence
     target: 영향력
     case_sensitive: true
@@ -185,6 +222,34 @@ terms:
   - source: Political Lobby
     source_forms: [Political Lobbies]
     target: 정치적 로비
+  - source: Government
+    target: 정부
+  - source: Leader
+    target: 지도자
+    forms: [대표국]
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: 정치인
+  - source: Approval
+    target: 찬성
+    forms: [승인]
+    note: interest group approval
+  - source: Popularity
+    target: 인기
+  - source: Institution
+    target: 기관
+    case_sensitive: true
+  - source: Amendment
+    target: 증보
+  - source: Coup
+    target: 쿠데타
+  - source: Revolt
+    target: 봉기
+    forms: [동란]
+    case_sensitive: true
+  - source: Civil War
+    target: 내전
 
   # Economy
   - source: Goods
@@ -204,6 +269,7 @@ terms:
     target: 처리율
   - source: Construction
     target: 건설
+    forms: [건조]
     case_sensitive: true
   - source: Construction Sector
     target: 건설 부문
@@ -224,6 +290,7 @@ terms:
   - source: Company
     source_forms: [Companies]
     target: 기업
+    forms: [회사, 컴퍼니]
     case_sensitive: true
     note: a Victoria 3 company (the game concept)
   - source: Wage
@@ -232,6 +299,7 @@ terms:
     target: 관세
   - source: Shortage
     target: 품귀
+    forms: [부족]
   - source: Subsistence
     target: 자경
   - source: Arable Land
@@ -250,6 +318,47 @@ terms:
   - source: GDP
     target: 국내총생산
     case_sensitive: true
+  - source: Trade
+    target: 무역
+    case_sensitive: true
+  - source: Import
+    target: 수입
+  - source: Export
+    target: 수출
+  - source: Production
+    target: 생산
+    case_sensitive: true
+  - source: Consumption
+    target: 소비
+  - source: Productivity
+    target: 생산성
+  - source: Revenue
+    target: 수익
+  - source: Taxes
+    source_forms: [Tax]
+    target: 세금
+    case_sensitive: true
+  - source: Taxation
+    target: 조세
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: 보조금
+  - source: Debt
+    target: 부채
+    forms: [채무]
+  - source: Loan
+    target: 대출
+  - source: Credit
+    target: 신용
+    case_sensitive: true
+  - source: Investment Level
+    target: 투자 단계
+  - source: Prosperity
+    target: 번영
+  - source: Devastation
+    target: 황폐화
+  - source: Harvest Condition
+    target: 수확 환경
 
   # Technology
   - source: Technology
@@ -258,6 +367,8 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: 기술 전파
+  - source: Innovation
+    target: 혁신
 
   # Diplomacy and states
   - source: State
@@ -272,6 +383,7 @@ terms:
     target: 비편입
   - source: Homeland
     target: 본토
+    forms: [조국, 고향]
   - source: Subject
     target: 종속국
     case_sensitive: true
@@ -282,6 +394,7 @@ terms:
     target: 속국
   - source: Puppet
     target: 괴뢰국
+    forms: [꼭두각시]
   - source: Protectorate
     target: 피보호국
   - source: Tributary
@@ -311,6 +424,7 @@ terms:
     target: 경쟁 구도
   - source: Obligation
     target: 특약
+    forms: [의무]
   - source: Treaty
     source_forms: [Treaties]
     target: 조약
@@ -323,6 +437,68 @@ terms:
     target: 분리 독립
   - source: Liberty Desire
     target: 독립 열망
+  - source: Country
+    source_forms: [Countries]
+    target: 국가
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: 이해
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: 전략 지역
+  - source: Province
+    target: 지방
+  - source: Colony
+    source_forms: [Colonies]
+    target: 식민지
+  - source: Colonization
+    target: 식민화
+  - source: Princely State
+    target: 번왕국
+  - source: Crown Land
+    target: 왕관령
+  - source: Sovereignty
+    target: 주권
+  - source: Autonomy
+    target: 자율성
+    forms: [자치]
+  - source: Recognition
+    target: 승인
+    forms: [인정]
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: 위신
+  - source: Alliance
+    target: 동맹
+  - source: Ally
+    source_forms: [Allies]
+    target: 우방국
+    forms: [동맹]
+  - source: Rival
+    target: 경쟁 구도
+    forms: [경쟁자]
+    case_sensitive: true
+  - source: Attitude
+    target: 태도
+  - source: Humiliation
+    target: 굴욕
+  - source: Tension
+    target: 긴장
+  - source: Power Projection
+    target: 세력 투사
+  - source: Principle
+    target: 원칙
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: 협상
+  - source: Article
+    target: 조항
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -344,6 +520,7 @@ terms:
   - source: Army
     source_forms: [Armies]
     target: 육군
+    forms: [군대]
   - source: Navy
     target: 해군
   - source: Fleet
@@ -354,5 +531,38 @@ terms:
     target: 사기
   - source: Attrition
     target: 소모
+  - source: General
+    target: 장군
+    case_sensitive: true
+  - source: Admiral
+    target: 제독
+  - source: Battle
+    target: 전투
+  - source: Front
+    target: 전선
+    case_sensitive: true
+  - source: Ship
+    target: 선박
+  - source: Supply
+    target: 보급
+    case_sensitive: true
+  - source: Supply Network
+    target: 보급망
+  - source: Casualties
+    target: 사상자
+  - source: Theater
+    target: 전역
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: 본부
+    forms: [본사]
+  - source: Naval Invasion
+    target: 해상 침공
+  - source: Sea Node
+    target: 해상 접점
+  - source: Terrain
+    target: 지형
 
 placeholders: {}

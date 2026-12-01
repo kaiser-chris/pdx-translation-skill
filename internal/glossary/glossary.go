@@ -52,6 +52,9 @@ type Term struct {
 	Origin string `yaml:"-"`
 
 	pattern *regexp.Regexp
+	// stems matches the target and forms in any inflection; set for
+	// inflected languages only.
+	stems *regexp.Regexp
 }
 
 // Placeholder is a $key$ whose text has to be declined in this language. A
@@ -66,7 +69,11 @@ type Glossary struct {
 	Language string `yaml:"language"`
 	// Notes are style rules for this language, shown with every
 	// translation batch.
-	Notes        []string               `yaml:"notes,omitempty"`
+	Notes []string `yaml:"notes,omitempty"`
+	// Inflected marks a language whose words change their endings (Polish,
+	// Russian, Turkish). A translation then also satisfies a term when it
+	// uses the term with other endings.
+	Inflected    bool                   `yaml:"inflected,omitempty"`
 	Terms        []*Term                `yaml:"terms"`
 	Placeholders map[string]Placeholder `yaml:"placeholders,omitempty"`
 
@@ -140,6 +147,12 @@ func Parse(data []byte, name, language, origin string) (*Glossary, error) {
 		seen[lower] = true
 	}
 
+	if g.Inflected {
+		for _, term := range g.Terms {
+			term.inflect()
+		}
+	}
+
 	return g, nil
 }
 
@@ -184,6 +197,13 @@ func Merge(game, mod *Glossary) *Glossary {
 	merged := Empty(mod.Language)
 	merged.Path = mod.Path
 	merged.Notes = append(append([]string{}, game.Notes...), mod.Notes...)
+	merged.Inflected = game.Inflected || mod.Inflected
+
+	if merged.Inflected {
+		for _, term := range mod.Terms {
+			term.inflect()
+		}
+	}
 
 	byMod := map[string]*Term{}
 	for _, term := range mod.Terms {
@@ -231,7 +251,48 @@ func (t *Term) Satisfied(text string) bool {
 		}
 	}
 
-	return false
+	return t.stems != nil && t.stems.MatchString(text)
+}
+
+// inflect lets the target and forms match with other endings: every word
+// longer than three letters loses its last one or two letters and may end in
+// any letters, so Заинтересованная группа also matches заинтересованной
+// группы.
+func (t *Term) inflect() {
+	var alternatives []string
+
+	for _, text := range append([]string{t.Target}, t.Forms...) {
+		var words []string
+
+		for _, word := range strings.Fields(text) {
+			words = append(words, regexp.QuoteMeta(stem(word))+`[\p{L}\-]*`)
+		}
+
+		if len(words) > 0 {
+			alternatives = append(alternatives, strings.Join(words, `[\s\-]+`))
+		}
+	}
+
+	if len(alternatives) == 0 {
+		return
+	}
+
+	t.stems = regexp.MustCompile(`(?i)(?:^|[^\p{L}])(?:` + strings.Join(alternatives, "|") + `)`)
+}
+
+// stem cuts the ending off a word: two letters from words of five letters
+// or more, one from words of four, none from shorter ones.
+func stem(word string) string {
+	letters := []rune(word)
+
+	switch {
+	case len(letters) >= 5:
+		return string(letters[:len(letters)-2])
+	case len(letters) == 4:
+		return string(letters[:3])
+	default:
+		return word
+	}
 }
 
 // Avoided returns the avoided translations a text uses.

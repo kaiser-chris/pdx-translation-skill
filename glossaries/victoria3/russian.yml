@@ -5,20 +5,22 @@
 # built into pdx-translate and layered under every mod's glossary; a mod
 # glossary entry with the same source replaces the entry here.
 #
-# The terms are the same as in the German game glossary. Targets are the
-# forms the game shows for the concept; forms are other forms the game itself
-# uses (mostly plurals). When in doubt, check with:
+# Targets are the names the game shows for its concepts. Forms are other words
+# the game itself uses for the same thing in its texts, found by checking how
+# every English line that uses a term is translated across all of the game's
+# localization files. When in doubt, check with:
 #   pdx-translate lookup --lang russian --game "<term>"
 #
 # Mismatches with this glossary are reported as info, not warnings: the game
 # itself is not fully consistent. No avoid lists yet: only add words there
 # that a native speaker has confirmed are wrong in every context.
 language: russian
+inflected: true
 
 notes:
   - Use the game's Russian vocabulary from the glossary; players know these words from the game's interface.
   - "Pop is группа населения (plural группы населения), as in the game."
-  - "Targets are in the nominative; decline them as the sentence needs. Declined forms count as matches only where the stem is unchanged, so a mismatch report on a correctly declined term can be ignored."
+  - "Targets are in the nominative; decline them as the sentence needs. The glossary check accepts other endings of each word (inflected: true), so declined terms count as matches."
   - "Concept names are capitalized only at the start of a sentence or label."
   - "Quotes are «…», with „…“ inside them; dashes are em dashes ( — )."
 
@@ -53,6 +55,7 @@ terms:
     case_sensitive: true
   - source: Turmoil
     target: Беспорядки
+    forms: [потрясени]
   - source: Accepted Culture
     target: Приемлемая культура
     forms: [Приемлемые культуры]
@@ -84,6 +87,41 @@ terms:
     target: Иждивенцы
     forms: [Иждивенец]
     case_sensitive: true
+  - source: Acceptance
+    target: Терпимость
+  - source: Assimilation
+    target: Ассимиляция
+  - source: Conversion
+    target: Обращение
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: Радикализм
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: Лоялисты
+    forms: [Лоялист]
+    case_sensitive: true
+  - source: Employment
+    target: Занятость
+    forms: [трудоустройств]
+  - source: Workforce
+    target: Рабочая сила
+  - source: Wealth
+    target: Благосостояние
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: Смертность
+  - source: Famine
+    target: Голод
+  - source: Starvation
+    target: Недоедание
+    forms: [голод]
+  - source: Slavery
+    target: Рабство
+  - source: Agitator
+    target: Агитатор
 
   # Interest groups
   - source: Landowners
@@ -152,6 +190,7 @@ terms:
     target: Легитимность
   - source: Authority
     target: Авторитет
+    forms: [власт]
     case_sensitive: true
   - source: Bureaucracy
     target: Бюрократия
@@ -208,6 +247,35 @@ terms:
     source_forms: [Political Lobbies]
     target: Политическое лобби
     forms: [Политические лобби]
+  - source: Government
+    target: Правительство
+    forms: [Правительства]
+  - source: Leader
+    target: Лидер
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: Политик
+  - source: Approval
+    target: Одобрение
+    note: interest group approval
+  - source: Popularity
+    target: Популярность
+  - source: Institution
+    target: Институт
+    case_sensitive: true
+  - source: Amendment
+    target: Поправка
+    forms: [Поправки]
+  - source: Coup
+    target: Переворот
+  - source: Revolt
+    target: Восстание
+    forms: [мятеж]
+    case_sensitive: true
+  - source: Civil War
+    target: Гражданская война
+    forms: [Гражданские войны]
 
   # Economy
   - source: Goods
@@ -283,6 +351,53 @@ terms:
   - source: GDP
     target: ВВП
     case_sensitive: true
+  - source: Trade
+    target: Торговля
+    case_sensitive: true
+  - source: Import
+    target: Импорт
+  - source: Export
+    target: Экспорт
+  - source: Production
+    target: Производство
+    case_sensitive: true
+  - source: Consumption
+    target: Потребление
+    forms: [расходовани]
+  - source: Productivity
+    target: Производительность
+  - source: Revenue
+    target: Доходы
+  - source: Taxes
+    source_forms: [Tax]
+    target: Налоги
+    forms: [Налог]
+    case_sensitive: true
+  - source: Taxation
+    target: Налогообложение
+    forms: [налог]
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: Субсидии
+    forms: [На субсидировании, Субсидировать]
+  - source: Debt
+    target: Долг
+  - source: Loan
+    target: Заём
+    forms: [Займы]
+  - source: Credit
+    target: Кредит
+    case_sensitive: true
+  - source: Investment Level
+    target: Уровень инвестиций
+    forms: [Уровни инвестиций]
+  - source: Prosperity
+    target: Успешность
+    forms: [процветани]
+  - source: Devastation
+    target: Опустошение
+  - source: Harvest Condition
+    target: Условия сбора урожая
 
   # Technology
   - source: Technology
@@ -292,6 +407,8 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: Распространение технологий
+  - source: Innovation
+    target: Инновация
 
   # Diplomacy and states
   - source: State
@@ -303,11 +420,12 @@ terms:
     target: Регион
   - source: Incorporated
     target: Включено
+    forms: [включённ, включенн]
   - source: Unincorporated
     target: Невключённая
   - source: Homeland
     target: Родина
-    forms: [Родины]
+    forms: [Родины, родные земли, родных земель]
   - source: Subject
     target: Субъект
     case_sensitive: true
@@ -373,6 +491,77 @@ terms:
     forms: [Отделения]
   - source: Liberty Desire
     target: Желание свободы
+  - source: Country
+    source_forms: [Countries]
+    target: Страна
+    forms: [Страны]
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: Интерес
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: Стратегический регион
+    forms: [Стратегические регионы]
+  - source: Province
+    target: Провинция
+    forms: [Провинции]
+  - source: Colony
+    source_forms: [Colonies]
+    target: Колония
+    forms: [Колонии]
+  - source: Colonization
+    target: Колонизация
+  - source: Princely State
+    target: Княжество
+    forms: [Княжества]
+  - source: Crown Land
+    target: Коронная земля
+    forms: [Коронные земли]
+  - source: Sovereignty
+    target: Суверенитет
+  - source: Autonomy
+    target: Автономия
+  - source: Recognition
+    target: Признание
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: Престиж
+  - source: Alliance
+    target: Союз
+  - source: Ally
+    source_forms: [Allies]
+    target: Союзник
+  - source: Rival
+    target: Соперник
+    case_sensitive: true
+  - source: Attitude
+    target: Намерения
+    forms: [отношени]
+  - source: Humiliation
+    target: Унижение
+  - source: Tension
+    target: Напряжённость
+    forms: [напряжени]
+  - source: Power Projection
+    target: Демонстрация силы
+  - source: Mandate
+    target: Мандат
+    case_sensitive: true
+    note: a power bloc mandate
+  - source: Principle
+    target: Принцип
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: Переговоры
+  - source: Article
+    target: Пункт
+    forms: [статья, статьи]
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -382,7 +571,7 @@ terms:
     target: Воинственность
   - source: Peace Deal
     target: Мирный договор
-    forms: [Мирные договоры]
+    forms: [Мирные договоры, мирное предложение, мирное соглашение]
   - source: Battalion
     target: Батальон
   - source: Manpower
@@ -391,6 +580,7 @@ terms:
     target: Мобилизация
   - source: Conscription
     target: Воинский призыв
+    forms: [призыв]
   - source: Conscripts
     target: Призывники
   - source: Army
@@ -407,5 +597,46 @@ terms:
     target: Боевой дух
   - source: Attrition
     target: Истощение
+  - source: General
+    target: Генерал
+    case_sensitive: true
+  - source: Admiral
+    target: Адмирал
+  - source: Battle
+    target: Сражение
+    forms: [Сражения, бой, бою, боя]
+  - source: Front
+    target: Фронт
+    case_sensitive: true
+  - source: Ship
+    target: Корабль
+    forms: [Корабли]
+  - source: Supply
+    target: Снабжение
+    forms: [Припасы]
+    case_sensitive: true
+  - source: Supply Network
+    target: Сеть снабжения
+    forms: [Сети снабжения]
+  - source: Casualties
+    target: Потери
+  - source: Theater
+    target: Театр военных действий
+    forms: [Театры военных действий, ТВД]
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: Штаб
+    forms: [Офис]
+  - source: Naval Invasion
+    target: Морское вторжение
+    forms: [Морские вторжения]
+  - source: Sea Node
+    target: Морской узел
+    forms: [Морские узлы]
+  - source: Terrain
+    target: Тип местности
+    forms: [местност]
 
 placeholders: {}

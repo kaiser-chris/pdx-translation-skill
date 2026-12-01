@@ -23,6 +23,7 @@ Both layers use the same format.
 
 ```yaml
 language: german
+inflected: false   # true for languages whose word endings change (see Matching)
 
 # Style rules, shown at the top of every batch.
 notes:
@@ -62,6 +63,11 @@ terms:
   term *Technology* out of that text.
 - A translation satisfies the term if it contains `target` or one of `forms`
   anywhere, compounds included: `Vorherrschaftsgesetz` contains `Vorherrschaft`.
+- With `inflected: true` at the top of the file (the Polish, Russian and Turkish
+  game glossaries set it), other endings of each word count too: every word of
+  four letters or more loses its last one or two letters and may end in any
+  letters, so *Заинтересованная группа* also matches *заинтересованной группы*.
+  The setting carries over to the mod glossary of that language.
 - Each `avoid` entry is reported wherever it appears in a translation whose source
   uses the term. An avoided word must never be part of the target itself.
 
@@ -112,8 +118,10 @@ to find existing translations that disagree, and retranslate those keys with
 The game glossary belongs to this skill and serves every mod. There is one for
 every language the game ships: German, French, Spanish, Brazilian Portuguese,
 Polish, Russian, Turkish, Japanese, Korean and Simplified Chinese. All cover
-the same terms, so a term added to one should be added to all, with each
-target taken from that language's game files.
+the same terms (a few are left out where the game itself uses several words
+for them), so a term added to one should be added to all, with each target
+taken from that language's game files. Add other words the game uses for the
+same thing as forms.
 
 Add a term only when it is the game's word (check with `lookup --game`), it
 shows up in plain text in mods, and a translator without the game at hand would

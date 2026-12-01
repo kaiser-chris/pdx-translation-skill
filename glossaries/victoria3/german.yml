@@ -79,6 +79,43 @@ terms:
     source_forms: [Dependent]
     target: Angehörige
     case_sensitive: true
+  - source: Acceptance
+    target: Akzeptanz
+  - source: Assimilation
+    target: Assimilierung
+    forms: [assimiliert]
+  - source: Conversion
+    target: Bekehrung
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: Radikalität
+    forms: [Radikalismus]
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: Loyalisten
+    forms: [Loyalist]
+    case_sensitive: true
+  - source: Employment
+    target: Beschäftigung
+  - source: Workforce
+    target: Beschäftigte
+  - source: Wealth
+    target: Wohlstand
+    forms: [Reichtum]
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: Sterblichkeit
+  - source: Famine
+    target: Hungersnot
+    forms: [Hungersnöte]
+  - source: Starvation
+    target: Hunger
+  - source: Slavery
+    target: Sklaverei
+  - source: Agitator
+    target: Agitator
 
   # Interest groups
   - source: Landowners
@@ -111,6 +148,7 @@ terms:
     target: Kapitalisten
   - source: Clergymen
     target: Kleriker
+    forms: [Geistliche]
   - source: Officers
     target: Offiziere
   - source: Bureaucrats
@@ -121,10 +159,10 @@ terms:
     target: Akademiker
   - source: Shopkeepers
     target: Verkäufer
-    avoid: [Ladenbesitzer]
+    forms: [Ladenbesitzer]
   - source: Clerks
     target: Büroangestellte
-    avoid: [Schreiber]
+    forms: [Angestellte]
   - source: Machinists
     target: Maschinisten
   - source: Laborers
@@ -132,6 +170,8 @@ terms:
     avoid: [Tagelöhner, Hilfsarbeiter]
   - source: Farmers
     target: Landwirte
+    forms: [Bauern]
+    note: the pop type; in running text the game also says Bauern
   - source: Peasants
     target: Bauern
   - source: Servicemen
@@ -150,7 +190,7 @@ terms:
     forms: [beschließen, beschlossen, beschließend]
   - source: Repeal
     target: Widerruf
-    forms: [widerrufen, widerruft]
+    forms: [widerrufen, widerruft, Abschaffung, abschaffen]
   - source: Legitimacy
     target: Legitimität
   - source: Authority
@@ -164,7 +204,7 @@ terms:
     case_sensitive: true
   - source: Clout
     target: politischer Druck
-    forms: [politischen Druck]
+    forms: [politischen Druck, politischem Druck]
   - source: Political Movement
     target: Protestbewegung
     avoid: [politische Bewegung]
@@ -214,6 +254,35 @@ terms:
     source_forms: [Political Lobbies]
     target: Politlobby
     forms: [Politlobbys]
+  - source: Government
+    target: Regierung
+  - source: Leader
+    target: Anführer
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: Politiker
+  - source: Approval
+    target: Zustimmung
+    note: interest group approval
+  - source: Popularity
+    target: Beliebtheit
+    forms: [Popularität]
+  - source: Institution
+    target: Institution
+    case_sensitive: true
+  - source: Amendment
+    target: Nachtrag
+    forms: [Nachträge]
+  - source: Coup
+    target: Putsch
+    forms: [Staatsstreich]
+  - source: Revolt
+    target: Aufstand
+    forms: [Revolte]
+    case_sensitive: true
+  - source: Civil War
+    target: Bürgerkrieg
 
   # Economy
   - source: Goods
@@ -250,6 +319,7 @@ terms:
     target: Infrastruktur
   - source: Treasury
     target: Landeskasse
+    forms: [Staatskasse]
     avoid: [Schatzkammer]
   - source: Gold Reserves
     target: Goldreserven
@@ -270,6 +340,7 @@ terms:
     forms: [Zölle]
   - source: Shortage
     target: Knappheit
+    forms: [Mangel, Engpass]
   - source: Subsistence
     target: Subsistenz
   - source: Arable Land
@@ -289,6 +360,52 @@ terms:
   - source: GDP
     target: BIP
     case_sensitive: true
+  - source: Trade
+    target: Handel
+    case_sensitive: true
+  - source: Import
+    target: Import
+    forms: [Einfuhren]
+  - source: Export
+    target: Export
+  - source: Production
+    target: Produktion
+    case_sensitive: true
+  - source: Consumption
+    target: Verbrauch
+  - source: Productivity
+    target: Produktivität
+  - source: Revenue
+    target: Einnahmen
+  - source: Taxes
+    source_forms: [Tax]
+    target: Steuern
+    forms: [Steuer]
+    case_sensitive: true
+  - source: Taxation
+    target: Besteuerung
+    forms: [Steuer]
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: Subventionen
+    forms: [Subventioniert, Subventionieren]
+  - source: Debt
+    target: Schulden
+    forms: [Schuld]
+  - source: Loan
+    target: Anleihe
+  - source: Credit
+    target: Kredit
+    case_sensitive: true
+  - source: Investment Level
+    target: Investitionsstufe
+  - source: Prosperity
+    target: Wohlstand
+  - source: Devastation
+    target: Verwüstung
+    forms: [Zerstörung]
+  - source: Harvest Condition
+    target: Erntebedingung
 
   # Technology
   - source: Technology
@@ -298,6 +415,8 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: Technikverbreitung
+  - source: Innovation
+    target: Innovation
 
   # Diplomacy and states
   - source: State
@@ -375,6 +494,73 @@ terms:
     target: Sezession
   - source: Liberty Desire
     target: Freiheitsdrang
+  - source: Country
+    source_forms: [Countries]
+    target: Land
+    forms: [Länder]
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: Interesse
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: Strategieregion
+  - source: Province
+    target: Provinz
+  - source: Colony
+    source_forms: [Colonies]
+    target: Kolonie
+  - source: Colonization
+    target: Kolonisierung
+    forms: [kolonisiert]
+  - source: Princely State
+    target: Fürstenstaat
+  - source: Crown Land
+    target: Kronland
+  - source: Sovereignty
+    target: Souveränität
+  - source: Autonomy
+    target: Autonomie
+  - source: Recognition
+    target: Anerkennung
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: Prestige
+    forms: [Ansehen]
+  - source: Alliance
+    target: Bündnis
+    forms: [Allianz]
+  - source: Ally
+    source_forms: [Allies]
+    target: Verbündeter
+    forms: [Verbündete]
+  - source: Rival
+    target: Rivale
+    case_sensitive: true
+  - source: Attitude
+    target: Haltung
+  - source: Humiliation
+    target: Demütigung
+  - source: Tension
+    target: Spannung
+  - source: Power Projection
+    target: Machtprojektion
+  - source: Mandate
+    target: Mandat
+    case_sensitive: true
+    note: a power bloc mandate
+  - source: Principle
+    target: Prinzip
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: Verhandlung
+  - source: Article
+    target: Artikel
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -411,5 +597,43 @@ terms:
   - source: Attrition
     target: Zermürbung
     avoid: [Abnutzung]
+  - source: General
+    target: General
+    forms: [Generäle]
+    case_sensitive: true
+  - source: Admiral
+    target: Admiral
+    forms: [Admiräle]
+  - source: Battle
+    target: Schlacht
+  - source: Front
+    target: Front
+    case_sensitive: true
+  - source: Ship
+    target: Schiff
+  - source: Supply
+    target: Versorgung
+    forms: [Vorräte]
+    case_sensitive: true
+  - source: Supply Network
+    target: Versorgungsnetzwerk
+  - source: Casualties
+    target: Verluste
+  - source: Theater
+    target: Schauplatz
+    forms: [Schauplätze]
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: Hauptquartier
+    forms: [HQ]
+  - source: Naval Invasion
+    target: Marineinvasion
+    forms: [Marine-Invasion]
+  - source: Sea Node
+    target: Seeknoten
+  - source: Terrain
+    target: Gelände
 
 placeholders: {}

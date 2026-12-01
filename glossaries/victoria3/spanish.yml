@@ -5,9 +5,10 @@
 # built into pdx-translate and layered under every mod's glossary; a mod
 # glossary entry with the same source replaces the entry here.
 #
-# The terms are the same as in the German game glossary. Targets are the
-# forms the game shows for the concept; forms are other forms the game itself
-# uses (mostly plurals). When in doubt, check with:
+# Targets are the names the game shows for its concepts. Forms are other words
+# the game itself uses for the same thing in its texts, found by checking how
+# every English line that uses a term is translated across all of the game's
+# localization files. When in doubt, check with:
 #   pdx-translate lookup --lang spanish --game "<term>"
 #
 # Mismatches with this glossary are reported as info, not warnings: the game
@@ -82,6 +83,41 @@ terms:
     target: Personas dependientes
     forms: [Persona dependiente, Dependiente]
     case_sensitive: true
+  - source: Acceptance
+    target: Aceptación
+  - source: Assimilation
+    target: Asimilación
+  - source: Conversion
+    target: Conversión
+    forms: [conversiones]
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: Radicalismo
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: Lealistas
+    forms: [Lealista]
+    case_sensitive: true
+  - source: Employment
+    target: Empleo
+  - source: Workforce
+    target: Mano de obra
+  - source: Wealth
+    target: Riqueza
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: Mortalidad
+  - source: Famine
+    target: Hambruna
+  - source: Starvation
+    target: Inanición
+    forms: [hambre]
+  - source: Slavery
+    target: Esclavitud
+  - source: Agitator
+    target: Agitador
 
   # Interest groups
   - source: Landowners
@@ -100,6 +136,7 @@ terms:
     target: Población rural
   - source: Devout
     target: Devotos
+    forms: [devota]
     case_sensitive: true
 
   # Pop types
@@ -125,6 +162,7 @@ terms:
     target: Operarios de máquinas
   - source: Laborers
     target: Obreros
+    forms: [trabajadores, jornaleros]
   - source: Farmers
     target: Agricultores
   - source: Peasants
@@ -182,6 +220,7 @@ terms:
     target: Modificador
   - source: Head of State
     target: Jefe de Estado
+    forms: [jefatura del Estado, Jefa de Estado]
   - source: Ruler
     target: Gobernante
   - source: Heir
@@ -203,6 +242,35 @@ terms:
     source_forms: [Political Lobbies]
     target: Lobby político
     forms: [Lobbies políticos]
+  - source: Government
+    target: Gobierno
+  - source: Leader
+    target: Líder
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: Político
+  - source: Approval
+    target: Aprobación
+    note: interest group approval
+  - source: Popularity
+    target: Popularidad
+  - source: Institution
+    target: Institución
+    forms: [Instituciones]
+    case_sensitive: true
+  - source: Amendment
+    target: Enmienda
+  - source: Coup
+    target: Golpe de Estado
+    forms: [Golpes de Estado]
+  - source: Revolt
+    target: Revuelta
+    forms: [alzamiento]
+    case_sensitive: true
+  - source: Civil War
+    target: Guerra civil
+    forms: [Guerras civiles]
 
   # Economy
   - source: Goods
@@ -261,12 +329,13 @@ terms:
     target: Tierra cultivable
   - source: Resource Potential
     target: Recurso potencial
-    forms: [Recursos potenciales]
+    forms: [Recursos potenciales, potencial del recurso, potencial de recursos]
   - source: Port
     target: Puerto
     case_sensitive: true
   - source: Barracks
-    target: Barracones
+    target: Cuartel
+    forms: [Barracones]
   - source: Convoy
     target: Convoy
   - source: Gross Domestic Product
@@ -274,6 +343,53 @@ terms:
   - source: GDP
     target: PIB
     case_sensitive: true
+  - source: Trade
+    target: Comercio
+    forms: [comercial]
+    case_sensitive: true
+  - source: Import
+    target: Importación
+    forms: [Importaciones]
+  - source: Export
+    target: Exportación
+    forms: [Exportaciones]
+  - source: Production
+    target: Producción
+    case_sensitive: true
+  - source: Consumption
+    target: Consumo
+  - source: Productivity
+    target: Productividad
+  - source: Revenue
+    target: Ingresos
+  - source: Taxes
+    source_forms: [Tax]
+    target: Impuestos
+    forms: [Impuesto, fiscal]
+    case_sensitive: true
+  - source: Taxation
+    target: Tributación
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: Subvenciones
+    forms: [subvencionado, subvencionar]
+  - source: Debt
+    target: Deuda
+  - source: Loan
+    target: Préstamo
+  - source: Credit
+    target: Crédito
+    case_sensitive: true
+  - source: Investment Level
+    target: Nivel de inversión
+    forms: [Niveles de inversión]
+  - source: Prosperity
+    target: Prosperidad
+  - source: Devastation
+    target: Devastación
+  - source: Harvest Condition
+    target: Condición de cosecha
+    forms: [Condiciones de cosechas]
 
   # Technology
   - source: Technology
@@ -282,6 +398,9 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: Difusión tecnológica
+  - source: Innovation
+    target: Innovación
+    forms: [innovaciones]
 
   # Diplomacy and states
   - source: State
@@ -293,11 +412,12 @@ terms:
     forms: [Regiones estatales]
   - source: Incorporated
     target: incorporado
+    forms: [incorporada]
   - source: Unincorporated
     target: No incorporado
   - source: Homeland
     target: Tierra natal
-    forms: [Tierras natales]
+    forms: [Tierras natales, Patria]
   - source: Subject
     target: Súbdito
     case_sensitive: true
@@ -313,6 +433,7 @@ terms:
   - source: Tributary
     source_forms: [Tributaries]
     target: Tributario
+    forms: [tributaria]
   - source: Power Bloc
     target: Bloque de poder
     forms: [Bloques de poder]
@@ -359,6 +480,74 @@ terms:
     forms: [Secesiones]
   - source: Liberty Desire
     target: Deseo de libertad
+  - source: Country
+    source_forms: [Countries]
+    target: País
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: Interés
+    forms: [Intereses]
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: Región estratégica
+    forms: [Regiones estratégicas]
+  - source: Province
+    target: Provincia
+  - source: Colony
+    source_forms: [Colonies]
+    target: Colonia
+  - source: Colonization
+    target: Colonización
+  - source: Princely State
+    target: Estado principesco
+    forms: [Estados principescos]
+  - source: Crown Land
+    target: Tierra de la Corona
+    forms: [Tierras de la Corona]
+  - source: Sovereignty
+    target: Soberanía
+  - source: Autonomy
+    target: Autonomía
+  - source: Recognition
+    target: Reconocimiento
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: Prestigio
+  - source: Alliance
+    target: Alianza
+  - source: Ally
+    source_forms: [Allies]
+    target: Aliado
+  - source: Rival
+    target: Rival
+    case_sensitive: true
+  - source: Attitude
+    target: Actitud
+  - source: Humiliation
+    target: Humillación
+  - source: Tension
+    target: Tensión
+    forms: [Tensiones]
+  - source: Power Projection
+    target: Proyección de poder
+  - source: Mandate
+    target: Mandato
+    case_sensitive: true
+    note: a power bloc mandate
+  - source: Principle
+    target: Principio
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: Negociación
+    forms: [Negociaciones]
+  - source: Article
+    target: Artículo
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -393,5 +582,42 @@ terms:
     target: Moral
   - source: Attrition
     target: Desgaste
+  - source: General
+    target: General
+    case_sensitive: true
+  - source: Admiral
+    target: Almirante
+  - source: Battle
+    target: Batalla
+  - source: Front
+    target: Frente
+    case_sensitive: true
+  - source: Ship
+    target: Barco
+  - source: Supply
+    target: Suministro
+    forms: [Suministros]
+    case_sensitive: true
+  - source: Supply Network
+    target: Red de suministro
+    forms: [Redes de suministro]
+  - source: Casualties
+    target: Bajas
+  - source: Theater
+    target: Teatro
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: Cuartel general
+    forms: [Sede central, sede]
+  - source: Naval Invasion
+    target: Invasión naval
+    forms: [Invasiones navales]
+  - source: Sea Node
+    target: Nodo marítimo
+    forms: [Nodos marítimos]
+  - source: Terrain
+    target: Terreno
 
 placeholders: {}

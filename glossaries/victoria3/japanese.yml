@@ -5,9 +5,10 @@
 # built into pdx-translate and layered under every mod's glossary; a mod
 # glossary entry with the same source replaces the entry here.
 #
-# The terms are the same as in the German game glossary. Targets are the
-# forms the game shows for the concept; forms are other forms the game itself
-# uses (mostly plurals). When in doubt, check with:
+# Targets are the names the game shows for its concepts. Forms are other words
+# the game itself uses for the same thing in its texts, found by checking how
+# every English line that uses a term is translated across all of the game's
+# localization files. When in doubt, check with:
 #   pdx-translate lookup --lang japanese --game "<term>"
 #
 # Mismatches with this glossary are reported as info, not warnings: the game
@@ -32,6 +33,7 @@ terms:
     target: 階級
   - source: Lower Strata
     target: 下層階級
+    forms: [下層民]
   - source: Middle Strata
     target: 中産階級
   - source: Upper Strata
@@ -40,14 +42,17 @@ terms:
     target: 生活水準
   - source: Qualifications
     target: 資格取得
+    forms: [資格]
   - source: Literacy
     target: 識字率
   - source: Radicals
     source_forms: [Radical]
     target: 急進派
+    forms: [急進]
     case_sensitive: true
   - source: Turmoil
     target: 社会不安
+    forms: [混乱, 動揺]
   - source: Accepted Culture
     target: 受容文化
   - source: Primary Culture
@@ -71,6 +76,41 @@ terms:
     source_forms: [Dependent]
     target: 被扶養者
     case_sensitive: true
+  - source: Acceptance
+    target: 受容
+  - source: Assimilation
+    target: 同化
+  - source: Conversion
+    target: 改宗
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: 急進主義
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: 体制派
+    forms: [体制支持者]
+    case_sensitive: true
+  - source: Employment
+    target: 雇用
+  - source: Workforce
+    target: 労働者
+    forms: [労働力]
+  - source: Wealth
+    target: 財力
+    forms: [富裕]
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: 死亡率
+  - source: Famine
+    target: 飢饉
+  - source: Starvation
+    target: 飢餓
+  - source: Slavery
+    target: 奴隷制
+  - source: Agitator
+    target: 扇動者
 
   # Interest groups
   - source: Landowners
@@ -81,6 +121,7 @@ terms:
     target: 軍部
   - source: Petite Bourgeoisie
     target: 小ブルジョワ
+    forms: [小ブルジョア]
   - source: Intelligentsia
     target: 知識人
   - source: Trade Unions
@@ -89,6 +130,7 @@ terms:
     target: 農村民
   - source: Devout
     target: 信者
+    forms: [敬虔]
     case_sensitive: true
 
   # Pop types
@@ -100,24 +142,31 @@ terms:
     target: 聖職者
   - source: Officers
     target: 士官
+    forms: [将校]
   - source: Bureaucrats
     target: 公務員
+    forms: [官僚]
   - source: Engineers
     target: 技師
+    forms: [技術者]
   - source: Academics
     target: 学者
   - source: Shopkeepers
     target: 商店主
+    forms: [店主]
   - source: Clerks
     target: 事務員
+    forms: [事務, 書記]
   - source: Machinists
     target: 機械工
   - source: Laborers
     target: 労働者
   - source: Farmers
     target: 農家
+    forms: [農民]
   - source: Peasants
     target: 百姓
+    forms: [農民, 小作農]
   - source: Servicemen
     target: 兵士
   - source: Slaves
@@ -135,11 +184,13 @@ terms:
     target: 廃止
   - source: Legitimacy
     target: 正当性
+    forms: [正統性]
   - source: Authority
     target: 権力
     case_sensitive: true
   - source: Bureaucracy
     target: 行政力
+    forms: [官僚]
   - source: Influence
     target: 影響力
     case_sensitive: true
@@ -152,6 +203,7 @@ terms:
     target: イデオロギー
   - source: Decree
     target: 布告
+    forms: [法令]
   - source: Journal Entry
     source_forms: [Journal Entries]
     target: ジャーナル記事
@@ -160,6 +212,7 @@ terms:
     case_sensitive: true
   - source: Decision
     target: ディシジョン
+    forms: [決断]
     case_sensitive: true
   - source: Modifier
     target: 補正
@@ -167,6 +220,7 @@ terms:
     target: 元首
   - source: Ruler
     target: 支配者
+    forms: [統治者, 君主]
   - source: Heir
     target: 後継者
     case_sensitive: true
@@ -185,6 +239,32 @@ terms:
   - source: Political Lobby
     source_forms: [Political Lobbies]
     target: 政治的圧力団体
+  - source: Government
+    target: 政府
+  - source: Leader
+    target: リーダー
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: 政治家
+  - source: Approval
+    target: 支持
+    note: interest group approval
+  - source: Popularity
+    target: 人気度
+    forms: [人気]
+  - source: Institution
+    target: 制度
+    case_sensitive: true
+  - source: Amendment
+    target: 修正
+  - source: Coup
+    target: クーデター
+  - source: Revolt
+    target: 反乱
+    case_sensitive: true
+  - source: Civil War
+    target: 内戦
 
   # Economy
   - source: Goods
@@ -200,11 +280,13 @@ terms:
     note: "modifier names follow the game's pattern; check lookup --key \"_max_level_add$\""
   - source: Production Method
     target: 方式
+    forms: [製法]
   - source: Throughput
     target: 生産量
+    forms: [処理量]
   - source: Construction
     target: 資材
-    forms: [建設]
+    forms: [建設, 建造]
     case_sensitive: true
   - source: Construction Sector
     target: 建設局
@@ -225,6 +307,7 @@ terms:
   - source: Company
     source_forms: [Companies]
     target: 企業
+    forms: [会社]
     case_sensitive: true
     note: a Victoria 3 company (the game concept)
   - source: Wage
@@ -246,11 +329,60 @@ terms:
     target: 兵舎
   - source: Convoy
     target: 輸送船団
+    forms: [船団]
   - source: Gross Domestic Product
     target: 国内総生産
   - source: GDP
     target: GDP
     case_sensitive: true
+  - source: Trade
+    target: 貿易
+    case_sensitive: true
+  - source: Import
+    target: 輸入
+  - source: Export
+    target: 輸出
+  - source: Production
+    target: 生産量
+    forms: [生産]
+    case_sensitive: true
+  - source: Consumption
+    target: 消費量
+    forms: [消費]
+  - source: Productivity
+    target: 生産性
+  - source: Revenue
+    target: 収入
+    forms: [収益, 歳入]
+  - source: Taxes
+    source_forms: [Tax]
+    target: 税金
+    forms: [税収]
+    case_sensitive: true
+  - source: Taxation
+    target: 課税
+    forms: [税]
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: 助成
+  - source: Debt
+    target: 負債
+    forms: [借金]
+  - source: Loan
+    target: 債務
+    forms: [貸付]
+  - source: Credit
+    target: 信用枠
+    case_sensitive: true
+  - source: Investment Level
+    target: 投資レベル
+  - source: Prosperity
+    target: 繁栄度
+    forms: [繁栄]
+  - source: Devastation
+    target: 荒廃
+  - source: Harvest Condition
+    target: 収獲状況
 
   # Technology
   - source: Technology
@@ -259,6 +391,9 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: 技術の普及
+    forms: [技術伝播]
+  - source: Innovation
+    target: 革新
 
   # Diplomacy and states
   - source: State
@@ -269,11 +404,12 @@ terms:
     target: 州地域
   - source: Incorporated
     target: 編入
+    forms: [併合]
   - source: Unincorporated
     target: 未編入
   - source: Homeland
     target: 母国
-    forms: [故郷]
+    forms: [故郷, 祖国, 本国]
   - source: Subject
     target: 従属国
     case_sensitive: true
@@ -284,11 +420,14 @@ terms:
     target: 属国
   - source: Puppet
     target: 傀儡国
+    forms: [傀儡]
   - source: Protectorate
     target: 保護国
+    forms: [保護領]
   - source: Tributary
     source_forms: [Tributaries]
     target: 朝貢国
+    forms: [朝貢]
   - source: Power Bloc
     target: 勢力ブロック
   - source: Great Power
@@ -299,6 +438,7 @@ terms:
     target: 非主要国
   - source: Diplomatic Play
     target: 外交戦
+    forms: [外交プレイ]
   - source: Diplomatic Action
     target: 外交アクション
   - source: Diplomatic Pact
@@ -311,13 +451,16 @@ terms:
   - source: Rivalry
     source_forms: [Rivalries]
     target: ライバル
+    forms: [対立]
   - source: Obligation
     target: 恩義
+    forms: [義務]
   - source: Treaty
     source_forms: [Treaties]
     target: 条約
   - source: Truce
     target: 停戦協定
+    forms: [休戦]
   - source: Claim
     target: 請求権
     case_sensitive: true
@@ -325,6 +468,67 @@ terms:
     target: 分離
   - source: Liberty Desire
     target: 自由への願望
+  - source: Country
+    source_forms: [Countries]
+    target: 国
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: 関心
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: 戦略的重要地域
+  - source: Province
+    target: 地方
+  - source: Colony
+    source_forms: [Colonies]
+    target: 植民地
+  - source: Colonization
+    target: 植民地化
+  - source: Princely State
+    target: 藩王国
+  - source: Crown Land
+    target: 王領地
+  - source: Sovereignty
+    target: 主権
+  - source: Autonomy
+    target: 自治権
+  - source: Recognition
+    target: 承認
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: 威信
+    forms: [名声]
+  - source: Alliance
+    target: 同盟
+  - source: Ally
+    source_forms: [Allies]
+    target: 同盟国
+    forms: [同盟, 味方]
+  - source: Rival
+    target: ライバル
+    case_sensitive: true
+  - source: Attitude
+    target: 態度
+  - source: Humiliation
+    target: 屈辱
+  - source: Tension
+    target: 緊張度
+    forms: [緊張]
+  - source: Power Projection
+    target: 戦力投射
+  - source: Principle
+    target: 原則
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: 交渉
+  - source: Article
+    target: 条項
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -343,9 +547,11 @@ terms:
     target: 徴兵
   - source: Conscripts
     target: 徴兵
+    forms: [徴集兵]
   - source: Army
     source_forms: [Armies]
     target: 陸軍
+    forms: [軍隊]
   - source: Navy
     target: 海軍
   - source: Fleet
@@ -357,5 +563,42 @@ terms:
     target: 士気
   - source: Attrition
     target: 損耗
+  - source: General
+    target: 将軍
+    case_sensitive: true
+  - source: Admiral
+    target: 提督
+  - source: Battle
+    target: 戦闘
+    forms: [戦い, 海戦]
+  - source: Front
+    target: 戦線
+    case_sensitive: true
+  - source: Ship
+    target: 艦船
+    forms: [船]
+  - source: Supply
+    target: 供給
+    forms: [物資, 補給]
+    case_sensitive: true
+  - source: Supply Network
+    target: 補給網
+    forms: [サプライネットワーク]
+  - source: Casualties
+    target: 死傷者
+  - source: Theater
+    target: 戦区
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: 司令部
+    forms: [本部]
+  - source: Naval Invasion
+    target: 上陸作戦
+  - source: Sea Node
+    target: 海上ノード
+  - source: Terrain
+    target: 地形
 
 placeholders: {}

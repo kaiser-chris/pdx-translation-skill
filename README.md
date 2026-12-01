@@ -14,7 +14,7 @@ lets a language model translate whole batches, with:
   `$building_x$-Maximalstufe`), and similar sentences, all taken from the roughly
   119k lines the game ships per language;
 - **two glossaries per language**: the game's own vocabulary, built in (about
-  140 terms for each of the game's ten languages), and a mod glossary for the
+  210 terms for each of the game's ten languages), and a mod glossary for the
   mod's own terms, which can also override game terms and allows placeholders
   like `$orcish$` to be declined;
 - **resolved references**: what each `$key$` and `[concept]` shows in game, so

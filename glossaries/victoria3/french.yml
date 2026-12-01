@@ -5,9 +5,10 @@
 # built into pdx-translate and layered under every mod's glossary; a mod
 # glossary entry with the same source replaces the entry here.
 #
-# The terms are the same as in the German game glossary. Targets are the
-# forms the game shows for the concept; forms are other forms the game itself
-# uses (mostly plurals). When in doubt, check with:
+# Targets are the names the game shows for its concepts. Forms are other words
+# the game itself uses for the same thing in its texts, found by checking how
+# every English line that uses a term is translated across all of the game's
+# localization files. When in doubt, check with:
 #   pdx-translate lookup --lang french --game "<term>"
 #
 # Mismatches with this glossary are reported as info, not warnings: the game
@@ -45,6 +46,7 @@ terms:
     target: Qualifications
   - source: Literacy
     target: Degré d’alphabétisation
+    forms: [alphabétisation]
   - source: Radicals
     source_forms: [Radical]
     target: Radicaux
@@ -52,6 +54,7 @@ terms:
     case_sensitive: true
   - source: Turmoil
     target: Degré d’agitation
+    forms: [agitation, troubles]
   - source: Accepted Culture
     target: Culture acceptée
     forms: [Cultures acceptées]
@@ -83,6 +86,40 @@ terms:
     target: Personnes à charge
     forms: [Personne à charge]
     case_sensitive: true
+  - source: Acceptance
+    target: Acceptation
+  - source: Assimilation
+    target: Assimilation
+  - source: Conversion
+    target: Conversion
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: Radicalisme
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: Loyalistes
+    forms: [Loyaliste]
+    case_sensitive: true
+  - source: Employment
+    target: Emploi
+  - source: Workforce
+    target: Main-d’œuvre
+  - source: Wealth
+    target: Richesse
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: Mortalité
+  - source: Famine
+    target: Famine
+    forms: [Crises alimentaires, Crise alimentaire]
+  - source: Starvation
+    target: Famine
+  - source: Slavery
+    target: Esclavage
+  - source: Agitator
+    target: Militant
 
   # Interest groups
   - source: Landowners
@@ -97,8 +134,10 @@ terms:
     target: Élite intellectuelle
   - source: Trade Unions
     target: Syndicats de travailleurs
+    forms: [Syndicats]
   - source: Rural Folk
     target: Ruraux
+    forms: [population rurale, milieu rural]
   - source: Devout
     target: Croyants
     case_sensitive: true
@@ -110,6 +149,7 @@ terms:
     target: Capitalistes
   - source: Clergymen
     target: Religieux
+    forms: [ecclésiastiques]
   - source: Officers
     target: Officiers
   - source: Bureaucrats
@@ -128,6 +168,7 @@ terms:
     target: Ouvriers
   - source: Farmers
     target: Fermiers
+    forms: [agriculteurs]
   - source: Peasants
     target: Paysans
   - source: Servicemen
@@ -140,7 +181,7 @@ terms:
     target: Loi
   - source: Law Group
     target: Groupe de lois
-    forms: [Groupes de lois]
+    forms: [Groupes de lois, Groupe de loi]
   - source: Enactment
     source_forms: [Enact, Enacted, Enacting]
     target: Promulgation
@@ -203,6 +244,33 @@ terms:
     source_forms: [Political Lobbies]
     target: Lobby politique
     forms: [Lobbies politiques]
+  - source: Government
+    target: Gouvernement
+  - source: Leader
+    target: Chef
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: Politicien
+  - source: Approval
+    target: Approbation
+    note: interest group approval
+  - source: Popularity
+    target: Popularité
+  - source: Institution
+    target: Institution
+    case_sensitive: true
+  - source: Amendment
+    target: Amendement
+  - source: Coup
+    target: Coup d’État
+    forms: [Coups d’État]
+  - source: Revolt
+    target: Révolte
+    case_sensitive: true
+  - source: Civil War
+    target: Guerre civile
+    forms: [Guerres civiles]
 
   # Economy
   - source: Goods
@@ -257,8 +325,10 @@ terms:
     target: Subsistance
   - source: Arable Land
     target: Terre arable
+    forms: [terres arables]
   - source: Resource Potential
     target: Potentialités en ressources
+    forms: [potentiel de ressources]
   - source: Port
     target: Port
     case_sensitive: true
@@ -271,6 +341,55 @@ terms:
   - source: GDP
     target: PIB
     case_sensitive: true
+  - source: Trade
+    target: Commerce
+    forms: [commercia, échange]
+    case_sensitive: true
+  - source: Import
+    target: Importation
+    forms: [Importations, Importer, import]
+  - source: Export
+    target: Exportation
+    forms: [Exportations, Exporter, export]
+  - source: Production
+    target: Production
+    case_sensitive: true
+  - source: Consumption
+    target: Consommation
+  - source: Productivity
+    target: Productivité
+  - source: Revenue
+    target: Recettes
+  - source: Taxes
+    source_forms: [Tax]
+    target: Impôts
+    forms: [Impôt]
+    case_sensitive: true
+  - source: Taxation
+    target: Imposition
+    forms: [fiscalité, taxation, fiscal]
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: Subventions
+    forms: [Subventionné, Subventionner]
+  - source: Debt
+    target: Dette
+  - source: Loan
+    target: Prêt
+  - source: Credit
+    target: Crédit
+    case_sensitive: true
+  - source: Investment Level
+    target: Niveau d’investissement
+    forms: [Niveaux d’investissement]
+  - source: Prosperity
+    target: Prospérité
+  - source: Devastation
+    target: Dévastation
+    forms: [ravages]
+  - source: Harvest Condition
+    target: Condition de récolte
+    forms: [Conditions de récolte]
 
   # Technology
   - source: Technology
@@ -279,6 +398,8 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: Diffusion de la technologie
+  - source: Innovation
+    target: Innovation
 
   # Diplomacy and states
   - source: State
@@ -305,6 +426,7 @@ terms:
     forms: [Vassaux]
   - source: Puppet
     target: Fantoche
+    forms: [Pantin]
   - source: Protectorate
     target: Protectorat
   - source: Tributary
@@ -353,6 +475,72 @@ terms:
     target: Sécession
   - source: Liberty Desire
     target: Désir de liberté
+  - source: Country
+    source_forms: [Countries]
+    target: Pays
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: Intérêt
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: Région stratégique
+    forms: [Régions stratégiques]
+  - source: Province
+    target: Province
+  - source: Colony
+    source_forms: [Colonies]
+    target: Colonie
+  - source: Colonization
+    target: Colonisation
+  - source: Princely State
+    target: État princier
+    forms: [États princiers]
+  - source: Crown Land
+    target: Terre de la Couronne
+    forms: [Terres de la Couronne]
+  - source: Sovereignty
+    target: Souveraineté
+  - source: Autonomy
+    target: Autonomie
+  - source: Recognition
+    target: Reconnaissance
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: Prestige
+  - source: Alliance
+    target: Alliance
+  - source: Ally
+    source_forms: [Allies]
+    target: Allié
+  - source: Rival
+    target: Rival
+    forms: [Rivaux]
+    case_sensitive: true
+  - source: Attitude
+    target: Attitude
+  - source: Humiliation
+    target: Humiliation
+  - source: Tension
+    target: Tension
+  - source: Power Projection
+    target: Projection de puissance
+  - source: Mandate
+    target: Mandat
+    case_sensitive: true
+    note: a power bloc mandate
+  - source: Principle
+    target: Principe
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: Négociation
+  - source: Article
+    target: Article
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -386,5 +574,44 @@ terms:
     target: Moral
   - source: Attrition
     target: Attrition
+  - source: General
+    target: Général
+    forms: [Généraux]
+    case_sensitive: true
+  - source: Admiral
+    target: Amiral
+    forms: [Amiraux]
+  - source: Battle
+    target: Bataille
+  - source: Front
+    target: Front
+    case_sensitive: true
+  - source: Ship
+    target: Navire
+  - source: Supply
+    target: Approvisionnement
+    case_sensitive: true
+  - source: Supply Network
+    target: Réseau d’approvisionnement
+    forms: [Réseaux d’approvisionnement]
+  - source: Casualties
+    target: Pertes
+    forms: [victimes]
+  - source: Theater
+    target: Théâtre
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: Quartier général
+    forms: [QG, Siège]
+  - source: Naval Invasion
+    target: Invasion navale
+    forms: [Invasions navales]
+  - source: Sea Node
+    target: Nœud maritime
+    forms: [Nœuds maritimes]
+  - source: Terrain
+    target: Terrain
 
 placeholders: {}

@@ -84,6 +84,10 @@ func TestGameGlossariesLoad(t *testing.T) {
 			t.Errorf("%s: language is %q", language, g.Language)
 		}
 
+		if inflected := language == "polish" || language == "russian" || language == "turkish"; g.Inflected != inflected {
+			t.Errorf("%s: inflected is %v", language, g.Inflected)
+		}
+
 		// Every language covers the game's core vocabulary.
 		for _, source := range []string{"Interest Group", "Pop", "Law", "Technology", "Diplomatic Play", "War Goal"} {
 			if g.Find(source) == nil {
@@ -163,5 +167,35 @@ func TestAdd(t *testing.T) {
 
 	if len(g.Terms) != 2 || g.Find("Supremacy").Target != "Überlegenheit" || g.Find("Manaflow").Target != "Manaflow" {
 		t.Errorf("terms after add:\n%s", data)
+	}
+}
+
+func TestInflected(t *testing.T) {
+	g, err := Parse([]byte("inflected: true\nterms:\n  - {source: Interest Group, target: Заинтересованная группа}\n  - {source: Law, target: Prawo}\n"), "test", "russian", OriginGame)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	group, law := g.Find("Interest Group"), g.Find("Law")
+
+	if !group.Satisfied("Поддержка заинтересованной группы растёт") {
+		t.Error("declined form not accepted")
+	}
+	if group.Satisfied("Группа граждан") {
+		t.Error("a part of the term was accepted")
+	}
+	if !law.Satisfied("zgodnie z prawem") {
+		t.Error("declined short word not accepted")
+	}
+	if law.Satisfied("poprawka") {
+		t.Error("stem matched inside another word")
+	}
+
+	plain, err := Parse([]byte("terms:\n  - {source: Law, target: Prawo}\n"), "test", "polish", OriginGame)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plain.Find("Law").Satisfied("zgodnie z prawem") {
+		t.Error("stems used without inflected")
 	}
 }

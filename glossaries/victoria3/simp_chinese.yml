@@ -5,9 +5,10 @@
 # built into pdx-translate and layered under every mod's glossary; a mod
 # glossary entry with the same source replaces the entry here.
 #
-# The terms are the same as in the German game glossary. Targets are the
-# forms the game shows for the concept; forms are other forms the game itself
-# uses (mostly plurals). When in doubt, check with:
+# Targets are the names the game shows for its concepts. Forms are other words
+# the game itself uses for the same thing in its texts, found by checking how
+# every English line that uses a term is translated across all of the game's
+# localization files. When in doubt, check with:
 #   pdx-translate lookup --lang simp_chinese --game "<term>"
 #
 # Mismatches with this glossary are reported as info, not warnings: the game
@@ -40,15 +41,17 @@ terms:
     target: 生活水平
   - source: Qualifications
     target: 资质
+    forms: [适格]
   - source: Literacy
     target: 识字率
   - source: Radicals
     source_forms: [Radical]
     target: 激进派
-    forms: [激进主义者]
+    forms: [激进主义者, 激进]
     case_sensitive: true
   - source: Turmoil
     target: 动乱
+    forms: [动荡]
   - source: Accepted Culture
     target: 已接纳文化
   - source: Primary Culture
@@ -72,6 +75,41 @@ terms:
     source_forms: [Dependent]
     target: 受扶养人口
     case_sensitive: true
+  - source: Acceptance
+    target: 接纳度
+    forms: [接受度]
+  - source: Assimilation
+    target: 同化
+  - source: Conversion
+    target: 皈依
+    case_sensitive: true
+    note: religious conversion of pops
+  - source: Radicalism
+    target: 激进度
+    forms: [激进]
+  - source: Loyalists
+    source_forms: [Loyalist]
+    target: 效忠派
+    case_sensitive: true
+  - source: Employment
+    target: 工作
+    forms: [就业]
+  - source: Workforce
+    target: 劳动力
+  - source: Wealth
+    target: 财富
+    case_sensitive: true
+    note: "a pop's wealth level"
+  - source: Mortality
+    target: 死亡率
+  - source: Famine
+    target: 饥荒
+  - source: Starvation
+    target: 饥饿
+  - source: Slavery
+    target: 奴隶制
+  - source: Agitator
+    target: 鼓动者
 
   # Interest groups
   - source: Landowners
@@ -99,6 +137,7 @@ terms:
     target: 资本家
   - source: Clergymen
     target: 教士
+    forms: [神职人员]
   - source: Officers
     target: 军官
   - source: Bureaucrats
@@ -111,14 +150,17 @@ terms:
     target: 店主
   - source: Clerks
     target: 职员
+    forms: [书记员, 文员]
   - source: Machinists
     target: 技工
   - source: Laborers
     target: 劳工
+    forms: [工人]
   - source: Farmers
     target: 农民
   - source: Peasants
     target: 自给农
+    forms: [农民]
   - source: Servicemen
     target: 军人
   - source: Slaves
@@ -127,23 +169,27 @@ terms:
   # Politics
   - source: Law
     target: 法律
+    forms: [立法]
   - source: Law Group
     target: 法律组
   - source: Enactment
     source_forms: [Enact, Enacted, Enacting]
     target: 制定
-    forms: [施行]
+    forms: [施行, 立法, 实施]
   - source: Repeal
     target: 废除
   - source: Legitimacy
     target: 合法性
   - source: Authority
     target: 权威力
+    forms: [权威]
     case_sensitive: true
   - source: Bureaucracy
     target: 行政力
+    forms: [官僚]
   - source: Influence
     target: 影响力
+    forms: [影响]
     case_sensitive: true
   - source: Clout
     target: 势力
@@ -154,6 +200,7 @@ terms:
     target: 意识形态
   - source: Decree
     target: 法令
+    forms: [敕令]
   - source: Journal Entry
     source_forms: [Journal Entries]
     target: 日志条目
@@ -189,6 +236,34 @@ terms:
   - source: Political Lobby
     source_forms: [Political Lobbies]
     target: 政治游说团
+  - source: Government
+    target: 政府
+  - source: Leader
+    target: 领袖
+    case_sensitive: true
+    note: the leader of an interest group or movement
+  - source: Politician
+    target: 政治家
+    forms: [政客]
+  - source: Approval
+    target: 支持度
+    note: interest group approval
+  - source: Popularity
+    target: 人气
+    forms: [受欢迎]
+  - source: Institution
+    target: 机构
+    case_sensitive: true
+  - source: Amendment
+    target: 修正案
+  - source: Coup
+    target: 政变
+  - source: Revolt
+    target: 叛乱
+    forms: [起义, 反抗]
+    case_sensitive: true
+  - source: Civil War
+    target: 内战
 
   # Economy
   - source: Goods
@@ -201,6 +276,7 @@ terms:
     target: 建筑等级
   - source: Max Level
     target: 最大等级
+    forms: [最高等级]
     note: "modifier names follow the game's pattern; check lookup --key \"_max_level_add$\""
   - source: Production Method
     target: 生产方式
@@ -208,7 +284,7 @@ terms:
     target: 吞吐量
   - source: Construction
     target: 建造力
-    forms: [建设]
+    forms: [建设, 建造]
     case_sensitive: true
   - source: Construction Sector
     target: 建造部门
@@ -222,6 +298,7 @@ terms:
     target: 基础设施
   - source: Treasury
     target: 国库
+    forms: [财政]
   - source: Gold Reserves
     target: 黄金储备
   - source: Investment Pool
@@ -248,6 +325,7 @@ terms:
     case_sensitive: true
   - source: Barracks
     target: 兵营
+    forms: [军营]
   - source: Convoy
     target: 船队
   - source: Gross Domestic Product
@@ -255,6 +333,54 @@ terms:
   - source: GDP
     target: GDP
     case_sensitive: true
+  - source: Trade
+    target: 贸易
+    case_sensitive: true
+  - source: Import
+    target: 进口
+  - source: Export
+    target: 出口
+  - source: Production
+    target: 生产值
+    forms: [生产]
+    case_sensitive: true
+  - source: Consumption
+    target: 消费值
+    forms: [消费, 消耗]
+  - source: Productivity
+    target: 人均年产值
+    forms: [产值, 生产力]
+  - source: Revenue
+    target: 收入
+  - source: Taxes
+    source_forms: [Tax]
+    target: 赋税
+    forms: [税收]
+    case_sensitive: true
+  - source: Taxation
+    target: 赋税
+    forms: [税制, 税收]
+  - source: Subsidies
+    source_forms: [Subsidy, Subsidized, Subsidize]
+    target: 补贴
+  - source: Debt
+    target: 债务
+  - source: Loan
+    target: 贷款
+  - source: Credit
+    target: 信贷额
+    forms: [信贷]
+    case_sensitive: true
+  - source: Investment Level
+    target: 投入等级
+  - source: Prosperity
+    target: 繁荣度
+    forms: [繁荣]
+  - source: Devastation
+    target: 荒废度
+    forms: [破坏]
+  - source: Harvest Condition
+    target: 收获状况
 
   # Technology
   - source: Technology
@@ -263,6 +389,9 @@ terms:
   - source: Technology Spread
     source_forms: [Tech Spread]
     target: 科技扩散
+  - source: Innovation
+    target: 创新力
+    forms: [创新]
 
   # Diplomacy and states
   - source: State
@@ -277,6 +406,7 @@ terms:
     target: 未整合
   - source: Homeland
     target: 本土
+    forms: [祖国, 家园]
   - source: Subject
     target: 附属
     case_sensitive: true
@@ -285,13 +415,17 @@ terms:
     target: 宗主国
   - source: Vassal
     target: 附庸
+    forms: [附属国]
   - source: Puppet
     target: 傀儡国
+    forms: [傀儡]
   - source: Protectorate
     target: 受保护国
+    forms: [保护国]
   - source: Tributary
     source_forms: [Tributaries]
     target: 朝贡国
+    forms: [朝贡]
   - source: Power Bloc
     target: 国家集团
   - source: Great Power
@@ -314,6 +448,7 @@ terms:
   - source: Rivalry
     source_forms: [Rivalries]
     target: 宿敌
+    forms: [竞争]
   - source: Obligation
     target: 义务
   - source: Treaty
@@ -321,6 +456,7 @@ terms:
     target: 条约
   - source: Truce
     target: 停战协议
+    forms: [休战]
   - source: Claim
     target: 宣称
     case_sensitive: true
@@ -328,6 +464,72 @@ terms:
     target: 分离
   - source: Liberty Desire
     target: 独立倾向
+  - source: Country
+    source_forms: [Countries]
+    target: 国家
+    case_sensitive: true
+    note: "a country; not a State, which is a map region"
+  - source: Interest
+    target: 利益
+    case_sensitive: true
+    note: "a country's diplomatic interest in a strategic region"
+  - source: Strategic Region
+    target: 战略区域
+  - source: Province
+    target: 地块
+    forms: [省份]
+  - source: Colony
+    source_forms: [Colonies]
+    target: 殖民地
+    forms: [殖民领]
+  - source: Colonization
+    target: 殖民
+  - source: Princely State
+    target: 土邦
+  - source: Crown Land
+    target: 王冠领地
+  - source: Sovereignty
+    target: 主权
+  - source: Autonomy
+    target: 自治权
+    forms: [自治]
+  - source: Recognition
+    target: 认可
+    forms: [承认]
+    case_sensitive: true
+    note: "recognition as a major power, for unrecognized countries"
+  - source: Prestige
+    target: 威望
+    forms: [声望]
+  - source: Alliance
+    target: 同盟
+    forms: [联盟]
+  - source: Ally
+    source_forms: [Allies]
+    target: 盟友
+  - source: Rival
+    target: 宿敌
+    case_sensitive: true
+  - source: Attitude
+    target: 态度
+  - source: Humiliation
+    target: 羞辱
+    forms: [屈辱, 耻辱]
+  - source: Tension
+    target: 紧张度
+    forms: [紧张]
+  - source: Power Projection
+    target: 力量投射
+  - source: Principle
+    target: 原则
+    case_sensitive: true
+    note: a power bloc principle
+  - source: Negotiation
+    target: 谈判
+  - source: Article
+    target: 条款
+    case_sensitive: true
+    note: a treaty article
 
   # Military
   - source: War Goal
@@ -346,9 +548,11 @@ terms:
     target: 征兵
   - source: Conscripts
     target: 征召军
+    forms: [征召, 新兵]
   - source: Army
     source_forms: [Armies]
     target: 陆军
+    forms: [军队]
   - source: Navy
     target: 海军
   - source: Fleet
@@ -357,5 +561,41 @@ terms:
     target: 士气
   - source: Attrition
     target: 损耗
+  - source: General
+    target: 陆军将领
+    forms: [将军]
+    case_sensitive: true
+  - source: Admiral
+    target: 海军将领
+  - source: Battle
+    target: 战斗
+    forms: [海战]
+  - source: Front
+    target: 前线
+    forms: [阵线]
+    case_sensitive: true
+  - source: Ship
+    target: 船舰
+    forms: [船只]
+  - source: Supply
+    target: 补给
+    case_sensitive: true
+  - source: Supply Network
+    target: 补给网络
+  - source: Casualties
+    target: 伤亡
+  - source: Theater
+    target: 战区
+    case_sensitive: true
+    note: a theater of war
+  - source: Headquarters
+    source_forms: [Headquarter, HQ]
+    target: 总部
+  - source: Naval Invasion
+    target: 海上入侵
+  - source: Sea Node
+    target: 海洋节点
+  - source: Terrain
+    target: 地形
 
 placeholders: {}
