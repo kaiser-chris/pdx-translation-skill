@@ -17,7 +17,8 @@ type command struct {
 }
 
 var commands = map[string]command{
-	"init":     {"create pdx-translate.json and glossary files in the current folder", runInit},
+	"init":     {"create translation/pdx-translate.json and the glossary files", runInit},
+	"settings": {"show or set your own settings, such as the game folder", runSettings},
 	"validate": {"check translations; --format llm (default), html or json", runValidate},
 	"status":   {"count and list keys by translation status", runStatus},
 	"context":  {"assemble a translation batch with glossary, game terms and examples", runContext},

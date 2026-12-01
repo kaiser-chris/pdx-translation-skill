@@ -62,7 +62,8 @@ macOS (arm64 and amd64), tags the version and publishes the archives.
 In a mod repository:
 
 ```
-pdx-translate init --lang german,simp_chinese --game "E:/SteamLibrary/steamapps/common/Victoria 3"
+pdx-translate settings --game "E:/SteamLibrary/steamapps/common/Victoria 3"   # once per computer
+pdx-translate init --lang german,simp_chinese            # translation/pdx-translate.json
 pdx-translate validate                                   # compact text for an LLM
 pdx-translate validate --format html                     # translation/translation-report.html for people
 pdx-translate glossary init --lang german                # create the mod glossary

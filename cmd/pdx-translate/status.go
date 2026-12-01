@@ -19,7 +19,7 @@ func runInit(args []string) int {
 	flags := flag.NewFlagSet("init", flag.ExitOnError)
 	mod := flags.String("mod", "mod", "the mod's root folder, holding localization/")
 	languages := flags.String("lang", "german", "target languages, comma separated")
-	game := flags.String("game", "", "the Victoria 3 install folder")
+	game := flags.String("game", "", "the Victoria 3 install folder; saved in your settings, not in the project file")
 	references := flags.String("references", "", "reference mod folders, comma separated")
 	root := flags.Bool("root", false, "write "+config.FileName+" into this folder instead of "+config.Folder+"/")
 	flags.Parse(args)
@@ -30,47 +30,30 @@ func runInit(args []string) int {
 		}
 	}
 
-	dir := config.Folder
-	if *root {
-		dir = "."
-	}
-
-	// Paths in the project file are relative to its folder; the flags are
-	// relative to this one.
-	relative := func(path string) string {
-		if path == "" || filepath.IsAbs(path) || *root {
-			return path
-		}
-
-		return filepath.ToSlash(filepath.Join("..", path))
-	}
-
-	absDir, err := filepath.Abs(dir)
-	if err != nil {
-		return fail("%v", err)
-	}
-
+	// Paths in the project file are relative to the repository, the folder
+	// init runs in, wherever the file itself goes.
 	cfg := config.Default()
-	cfg.Mod = relative(*mod)
+	cfg.Mod = filepath.ToSlash(*mod)
 	cfg.Languages = splitList(*languages)
-	cfg.Game = relative(*game)
-	cfg.Glossary = config.DefaultGlossary(absDir)
 	for _, reference := range splitList(*references) {
-		cfg.References = append(cfg.References, relative(reference))
+		cfg.References = append(cfg.References, filepath.ToSlash(reference))
 	}
 
-	glossaryDir := filepath.Join(dir, cfg.Glossary)
-	if err := os.MkdirAll(glossaryDir, 0o755); err != nil {
+	if err := os.MkdirAll(cfg.Glossary, 0o755); err != nil {
 		return fail("%v", err)
 	}
 
-	path := filepath.Join(dir, config.FileName)
+	path := filepath.Join(config.Folder, config.FileName)
+	if *root {
+		path = config.FileName
+	}
+
 	if err := cfg.Write(path); err != nil {
 		return fail("%v", err)
 	}
 
 	for _, language := range cfg.Languages {
-		file := filepath.Join(glossaryDir, language+".yml")
+		file := filepath.Join(cfg.Glossary, language+".yml")
 		if _, err := os.Stat(file); errors.Is(err, os.ErrNotExist) {
 			if err := os.WriteFile(file, []byte(glossary.Template(language)), 0o644); err != nil {
 				return fail("%v", err)
@@ -78,9 +61,86 @@ func runInit(args []string) int {
 		}
 	}
 
-	fmt.Printf("created %s and glossaries in %s\n", filepath.ToSlash(path), filepath.ToSlash(glossaryDir))
+	fmt.Printf("created %s and glossaries in %s\n", filepath.ToSlash(path), cfg.Glossary)
+
+	if *game != "" {
+		return saveGame(*game)
+	}
+
+	if config.GameFolder() == "" {
+		fmt.Println("no game folder set; set it once for all projects with: pdx-translate settings --game <Victoria 3 folder>")
+	}
 
 	return 0
+}
+
+func runSettings(args []string) int {
+	flags := flag.NewFlagSet("settings", flag.ExitOnError)
+	game := flags.String("game", "", "the Victoria 3 install folder (empty to remove it)")
+	flags.Parse(args)
+
+	set := false
+	flags.Visit(func(f *flag.Flag) {
+		if f.Name == "game" {
+			set = true
+		}
+	})
+
+	if set {
+		return saveGame(*game)
+	}
+
+	settings, path, err := config.LoadSettings()
+	if err != nil {
+		return fail("%v", err)
+	}
+
+	fmt.Printf("settings: %s\n", path)
+	fmt.Printf("game: %s\n", valueOr(settings.Game, "(not set)"))
+
+	if env := os.Getenv(config.GameEnv); env != "" {
+		fmt.Printf("%s overrides it: %s\n", config.GameEnv, env)
+	}
+
+	return 0
+}
+
+// saveGame stores the game folder in the user's settings.
+func saveGame(game string) int {
+	settings, path, err := config.LoadSettings()
+	if err != nil {
+		return fail("%v", err)
+	}
+
+	if game != "" {
+		abs, err := filepath.Abs(game)
+		if err != nil {
+			return fail("%v", err)
+		}
+
+		if _, err := os.Stat(filepath.Join(abs, "game", "localization")); err != nil {
+			return fail("%s is not a Victoria 3 folder: it has no game/localization", abs)
+		}
+
+		game = filepath.ToSlash(abs)
+	}
+
+	settings.Game = game
+	if err := settings.Save(path); err != nil {
+		return fail("%v", err)
+	}
+
+	fmt.Printf("saved game folder %q in %s\n", game, path)
+
+	return 0
+}
+
+func valueOr(value, fallback string) string {
+	if value == "" {
+		return fallback
+	}
+
+	return value
 }
 
 func runStatus(args []string) int {

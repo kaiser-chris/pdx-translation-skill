@@ -1,6 +1,7 @@
 // Package config reads the project file, pdx-translate.json, that says where
-// a mod's localization is, which languages it is translated into and where
-// the game and reference mods are.
+// a mod's localization is and which languages it is translated into, and the
+// user's settings, which say where things are on this computer, such as the
+// game.
 package config
 
 import (
@@ -19,7 +20,11 @@ const FileName = "pdx-translate.json"
 // the glossaries and the report.
 const Folder = "translation"
 
-// Config is a translation project.
+// GameEnv is the environment variable that overrides the game folder.
+const GameEnv = "PDX_TRANSLATE_GAME"
+
+// Config is a translation project. The project file is shared with
+// everyone working on the mod, so it holds no paths of one computer.
 type Config struct {
 	// Mod is the mod's root folder, the one holding localization/.
 	Mod string `json:"mod"`
@@ -30,8 +35,9 @@ type Config struct {
 	// Languages are the languages translated by this tool.
 	Languages []string `json:"languages"`
 
-	// Game is the Victoria 3 install folder. The environment variable
-	// PDX_TRANSLATE_GAME overrides it. It is optional: without it the tool
+	// Game is the Victoria 3 install folder. It belongs in the user's
+	// settings; a value here is only used when the settings and
+	// PDX_TRANSLATE_GAME have none. It is optional: without it the tool
 	// still validates, but has no vanilla terminology to offer.
 	Game string `json:"game,omitempty"`
 
@@ -47,8 +53,12 @@ type Config struct {
 	// a folder holding <language>.yml files to use instead.
 	GameGlossary string `json:"game_glossary,omitempty"`
 
-	// Dir is the folder the project file is in; relative paths are relative
-	// to it.
+	// File is the project file.
+	File string `json:"-"`
+
+	// Dir is the mod repository: the project file's folder, or the folder
+	// above it when the file is in translation/. Relative paths in the file
+	// are relative to it.
 	Dir string `json:"-"`
 }
 
@@ -76,7 +86,18 @@ func Find(start string) (string, error) {
 	}
 }
 
-// Load reads a project file.
+// Root is the mod repository a project file in dir belongs to: dir itself,
+// or the folder above it when dir is translation/.
+func Root(dir string) string {
+	if filepath.Base(dir) == Folder {
+		return filepath.Dir(dir)
+	}
+
+	return dir
+}
+
+// Load reads a project file, and the game folder from the environment or
+// the user's settings.
 func Load(path string) (*Config, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -93,10 +114,11 @@ func Load(path string) (*Config, error) {
 		return nil, err
 	}
 
-	config.Dir = filepath.Dir(abs)
+	config.File = abs
+	config.Dir = Root(filepath.Dir(abs))
 
-	if env := os.Getenv("PDX_TRANSLATE_GAME"); env != "" {
-		config.Game = env
+	if game := GameFolder(); game != "" {
+		config.Game = game
 	}
 
 	if config.BaseLanguage == "" {
@@ -108,10 +130,25 @@ func Load(path string) (*Config, error) {
 	}
 
 	if config.Glossary == "" {
-		config.Glossary = DefaultGlossary(config.Dir)
+		config.Glossary = Folder + "/glossary"
 	}
 
 	return config, nil
+}
+
+// GameFolder is the game folder from PDX_TRANSLATE_GAME or, without it, from
+// the user's settings; empty when neither has one.
+func GameFolder() string {
+	if env := os.Getenv(GameEnv); env != "" {
+		return env
+	}
+
+	settings, _, err := LoadSettings()
+	if err != nil {
+		return ""
+	}
+
+	return settings.Game
 }
 
 // Resolve makes a configured path absolute.
@@ -121,6 +158,11 @@ func (c *Config) Resolve(path string) string {
 	}
 
 	return filepath.Join(c.Dir, path)
+}
+
+// Name is the name of the mod repository.
+func (c *Config) Name() string {
+	return filepath.Base(c.Dir)
 }
 
 // HasLanguage reports whether a language is translated by the project.
@@ -134,24 +176,12 @@ func (c *Config) HasLanguage(language string) bool {
 	return false
 }
 
-// DefaultGlossary is the glossary folder of a project file in dir: glossary/
-// next to a file in translation/, translation/glossary/ otherwise.
-func DefaultGlossary(dir string) string {
-	if filepath.Base(dir) == Folder {
-		return "glossary"
-	}
-
-	return Folder + "/glossary"
-}
-
 // Default is the project file init writes.
 func Default() *Config {
 	return &Config{
 		Mod:          "mod",
 		BaseLanguage: "english",
 		Languages:    []string{"german"},
-		Game:         "",
-		References:   nil,
 		Glossary:     Folder + "/glossary",
 	}
 }
@@ -166,12 +196,60 @@ func (c *Config) Write(path string) error {
 	return os.WriteFile(path, append(data, '\n'), 0o644)
 }
 
-// Name is the name of the mod repository: the project file's folder, or the
-// folder above it when the file is in translation/.
-func (c *Config) Name() string {
-	if filepath.Base(c.Dir) == Folder {
-		return filepath.Base(filepath.Dir(c.Dir))
+// Settings are the user's own settings, the same for every project on this
+// computer. They are kept outside any repository.
+type Settings struct {
+	// Game is the Victoria 3 install folder.
+	Game string `json:"game,omitempty"`
+}
+
+// SettingsPath is the settings file: pdx-translate/settings.json in the
+// user's configuration folder (%AppData% on Windows, ~/.config on Linux,
+// ~/Library/Application Support on macOS).
+func SettingsPath() (string, error) {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
 	}
 
-	return filepath.Base(c.Dir)
+	return filepath.Join(dir, "pdx-translate", "settings.json"), nil
+}
+
+// LoadSettings reads the user's settings and returns them with the file's
+// path. A missing file is empty settings.
+func LoadSettings() (*Settings, string, error) {
+	path, err := SettingsPath()
+	if err != nil {
+		return nil, "", err
+	}
+
+	settings := &Settings{}
+
+	data, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return settings, path, nil
+	}
+	if err != nil {
+		return nil, path, err
+	}
+
+	if err := json.Unmarshal(data, settings); err != nil {
+		return nil, path, fmt.Errorf("%s: %w", path, err)
+	}
+
+	return settings, path, nil
+}
+
+// Save writes the user's settings to path.
+func (s *Settings) Save(path string) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+
+	data, err := json.MarshalIndent(s, "", "  ")
+	if err != nil {
+		return err
+	}
+
+	return os.WriteFile(path, append(data, '\n'), 0o644)
 }

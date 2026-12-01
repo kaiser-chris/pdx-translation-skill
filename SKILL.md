@@ -38,9 +38,15 @@ Run it from anywhere in the mod's repository. It finds `pdx-translate.json` in t
 working folder or a folder above it, or in their `translation/` subfolder, where
 `init` puts it. `<command> -h` lists the flags.
 
+The game folder is a setting of the computer, not of the project:
+`pdx-translate settings --game <Victoria 3 folder>` saves it once for all mods.
+If `validate` or `context` report no game references, ask the user for the
+folder and set it this way; never write it into `pdx-translate.json`.
+
 | Command | Use it to |
 |---|---|
 | `init` | create `translation/pdx-translate.json` and an empty mod glossary (once per mod) |
+| `settings` | show or set the game folder for this computer (`--game <folder>`) |
 | `validate` | check everything; default output is compact text for you, `--format html` writes a report for people |
 | `status` | count keys per status, `--list missing,stale` to name them |
 | `terms` | find mod terms and adjective placeholders that need glossary entries |

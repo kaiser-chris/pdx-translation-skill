@@ -18,11 +18,28 @@ import (
 	"github.com/kaiser-chris/pdx-translation-skill/internal/translate"
 )
 
+// noteGame tells on stderr when the game folder is not set or not found:
+// the tool then works without the game's terminology and examples.
+func noteGame(p *project.Project) {
+	game := p.Config.Game
+	if game == "" {
+		fmt.Fprintln(os.Stderr, "note: no game folder set, so there are no game references; set it with: pdx-translate settings --game <Victoria 3 folder>")
+
+		return
+	}
+
+	if _, err := os.Stat(p.Config.Resolve(game)); err != nil {
+		fmt.Fprintf(os.Stderr, "note: game folder %s not found, so there are no game references; fix it with: pdx-translate settings --game <Victoria 3 folder>\n", game)
+	}
+}
+
 func openLanguage(configPath, language string) (*project.Project, int) {
 	p, err := project.Open(configPath)
 	if err != nil {
 		return nil, fail("%v", err)
 	}
+
+	noteGame(p)
 
 	if language == "" || language == "all" {
 		if len(p.Config.Languages) != 1 {

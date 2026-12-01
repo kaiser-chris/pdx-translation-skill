@@ -2,8 +2,8 @@
 
 ## Project file
 
-`pdx-translate init --lang german,simp_chinese --game "<Victoria 3 folder>" --references cmf,etf`,
-run in the mod repository, creates its `translation/` folder:
+`pdx-translate init --lang german,simp_chinese --references cmf,etf`, run in
+the mod repository, creates its `translation/` folder:
 
 ```
 translation/
@@ -14,30 +14,47 @@ translation/
 
 ```json
 {
-  "mod": "../mod",
+  "mod": "mod",
   "base_language": "english",
   "languages": ["german", "simp_chinese", "korean"],
-  "game": "E:/SteamLibrary/steamapps/common/Victoria 3",
-  "references": ["../cmf", "../etf"],
-  "glossary": "glossary"
+  "references": ["cmf", "etf"],
+  "glossary": "translation/glossary"
 }
 ```
 
-Paths in the file are relative to the file's own folder. `init` takes them
-relative to the folder it runs in and converts them. With `init --root`, the
-project file goes into the repository root instead, with `glossary` defaulting
-to `translation/glossary`.
+The project file is tracked in git and shared with everyone working on the mod,
+so it holds no paths of one computer. Paths in it are relative to the
+repository: the folder holding `translation/`, or the file's own folder with
+`init --root`, which puts the file in the repository root.
 
 The tool finds the project file from the working folder upwards, checking each
 folder and its `translation/` subfolder, so every command works from anywhere in
 the repository. `--config <path>` names a file directly.
 
+## Settings
+
+The game folder differs between computers, so it is kept in your own settings,
+the same for all projects:
+
+```
+pdx-translate settings --game "E:/SteamLibrary/steamapps/common/Victoria 3"
+pdx-translate settings                    # show the settings and where they are
+```
+
+They are stored in `pdx-translate/settings.json` in your user configuration
+folder (`%AppData%` on Windows, `~/.config` on Linux, `~/Library/Application
+Support` on macOS). `init --game` saves the folder there too.
+`PDX_TRANSLATE_GAME` overrides the setting, which is useful in CI. A `game`
+entry in the project file still works but is only used when neither is set.
+
+Without a game folder, `validate` still works, but `context` has no game
+terminology or examples, and the base-language `reference` check is skipped.
+
+## Project file entries
+
 - `mod`: the folder that holds `localization/`.
 - `languages`: the languages this tool maintains. Other languages, such as those
   copied from English by a script, are left alone.
-- `game`: optional. Without it, `validate` still works, but `context` has no game
-  terminology or examples, and the base-language `reference` check is skipped.
-  `PDX_TRANSLATE_GAME` overrides it, which is useful in CI or on another machine.
 - `references`: other mods (frameworks) whose localization is used to resolve
   `$keys$` and as additional examples.
 - `glossary`: the folder of the mod glossary files (`<language>.yml`).

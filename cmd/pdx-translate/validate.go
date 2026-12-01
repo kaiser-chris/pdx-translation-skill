@@ -34,6 +34,8 @@ func runValidate(args []string) int {
 		return fail("%v", err)
 	}
 
+	noteGame(p)
+
 	languages, err := p.Languages(*language)
 	if err != nil {
 		return fail("%v", err)
@@ -67,7 +69,7 @@ func runValidate(args []string) int {
 	writer := os.Stdout
 	path := *out
 	if *format == "html" && path == "" {
-		path = p.Config.Resolve("translation-report.html")
+		path = filepath.Join(filepath.Dir(p.Config.File), "translation-report.html")
 	}
 
 	if path != "" {
