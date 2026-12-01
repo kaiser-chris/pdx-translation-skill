@@ -67,30 +67,64 @@ func TestDuplicateTerm(t *testing.T) {
 	}
 }
 
-func TestGameGlossaryLoads(t *testing.T) {
-	data, ok, err := glossaries.Game("german")
-	if err != nil || !ok {
-		t.Fatalf("no German game glossary: %v", err)
+func TestGameGlossariesLoad(t *testing.T) {
+	languages := glossaries.Languages()
+	if len(languages) < 10 {
+		t.Fatalf("game glossaries: %v", languages)
 	}
 
-	g, err := Parse(data, glossaries.Name("german"), "german", OriginGame)
+	german := loadGame(t, "german")
+	if term := german.Find("Interest Group"); term == nil || term.Target != "Interessengruppe" {
+		t.Errorf("Interest Group: %+v", term)
+	}
+
+	for _, language := range languages {
+		g := loadGame(t, language)
+		if g.Language != language {
+			t.Errorf("%s: language is %q", language, g.Language)
+		}
+
+		// Every language covers the game's core vocabulary.
+		for _, source := range []string{"Interest Group", "Pop", "Law", "Technology", "Diplomatic Play", "War Goal"} {
+			if g.Find(source) == nil {
+				t.Errorf("%s: no entry for %s", language, source)
+			}
+		}
+
+		for _, term := range g.Terms {
+			// A form that contains the target adds nothing; one equal to
+			// it is a copy mistake.
+			for _, form := range term.Forms {
+				if strings.EqualFold(form, term.Target) {
+					t.Errorf("%s: %s: form %q repeats the target", language, term.Source, form)
+				}
+			}
+
+			// An avoided word must not be part of the term's own target, or
+			// every correct translation would be reported.
+			for _, avoid := range term.Avoid {
+				if strings.Contains(strings.ToLower(term.Target), strings.ToLower(avoid)) {
+					t.Errorf("%s: %s: avoid %q overlaps the target %q", language, term.Source, avoid, term.Target)
+				}
+			}
+		}
+	}
+}
+
+func loadGame(t *testing.T, language string) *Glossary {
+	t.Helper()
+
+	data, ok, err := glossaries.Game(language)
+	if err != nil || !ok {
+		t.Fatalf("no %s game glossary: %v", language, err)
+	}
+
+	g, err := Parse(data, glossaries.Name(language), language, OriginGame)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	if term := g.Find("Interest Group"); term == nil || term.Target != "Interessengruppe" {
-		t.Errorf("Interest Group: %+v", term)
-	}
-
-	// An avoided word must not be part of the term's own target, or every
-	// correct translation would be reported.
-	for _, term := range g.Terms {
-		for _, avoid := range term.Avoid {
-			if strings.Contains(strings.ToLower(term.Target), strings.ToLower(avoid)) {
-				t.Errorf("%s: avoid %q overlaps the target %q", term.Source, avoid, term.Target)
-			}
-		}
-	}
+	return g
 }
 
 func TestAdd(t *testing.T) {

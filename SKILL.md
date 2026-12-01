@@ -81,7 +81,7 @@ as raw keys.
 Consistency comes from two glossaries, which every batch and `validate` use
 together. See [references/glossary.md](references/glossary.md).
 
-- The **game glossary** ships with this skill (`glossaries/victoria3/<lang>.yml`,
+- The **game glossary** ships with this skill for every language the game has (`glossaries/victoria3/<lang>.yml`,
   built into the binary). It holds the game's own words for its concepts:
   *Interest Group* → *Interessengruppe*, *Technology* → *Technik*. You don't edit
   it for a mod.

@@ -13,10 +13,10 @@ lets a language model translate whole batches, with:
   translates, keys of the same shape (`state_building_*_max_level_add` →
   `$building_x$-Maximalstufe`), and similar sentences, all taken from the roughly
   119k lines the game ships per language;
-- **two glossaries per language**: the game's own vocabulary, built in (German
-  ships with about 140 terms), and a mod glossary for the mod's own terms, which
-  can also override game terms and allows placeholders like `$orcish$` to be
-  declined;
+- **two glossaries per language**: the game's own vocabulary, built in (about
+  140 terms for each of the game's ten languages), and a mod glossary for the
+  mod's own terms, which can also override game terms and allows placeholders
+  like `$orcish$` to be declined;
 - **resolved references**: what each `$key$` and `[concept]` shows in game, so
   sentences can be built around it;
 - **a validator** for markup, glossary use, length, stale and missing keys. It

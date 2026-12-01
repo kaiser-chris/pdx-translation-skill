@@ -1,0 +1,378 @@
+# Game glossary: Victoria 3, English → Turkish.
+#
+# The game's own words for its concepts, taken from Paradox's Turkish
+# translation (concept_*, interest group, pop type and building keys). It is
+# built into pdx-translate and layered under every mod's glossary; a mod
+# glossary entry with the same source replaces the entry here.
+#
+# The terms are the same as in the German game glossary. Targets are the
+# forms the game shows for the concept; forms are other forms the game itself
+# uses (mostly plurals). When in doubt, check with:
+#   pdx-translate lookup --lang turkish --game "<term>"
+#
+# Mismatches with this glossary are reported as info, not warnings: the game
+# itself is not fully consistent. No avoid lists yet: only add words there
+# that a native speaker has confirmed are wrong in every context.
+language: turkish
+
+notes:
+  - Use the game's Turkish vocabulary from the glossary; players know these words from the game's interface.
+  - "Pop is toplum (plural toplumlar), as in the game."
+  - "Targets are the base form; add case and possessive suffixes as the sentence needs (Çıkar Grubunun)."
+  - "The game writes concept names in title case (Çıkar Grubu, Hayat Standardı); keep that."
+  - "Quotes are straight quotes, escaped as \\\"…\\\"."
+
+terms:
+  # Pops and society
+  - source: Pop
+    target: Toplum
+    case_sensitive: true
+  - source: Interest Group
+    target: Çıkar Grubu
+    forms: [Çıkar Grupları]
+  - source: Strata
+    source_forms: [Stratum]
+    target: Tabaka
+  - source: Lower Strata
+    target: Alt Tabaka
+  - source: Middle Strata
+    target: Orta Tabaka
+  - source: Upper Strata
+    target: Üst Tabaka
+  - source: Standard of Living
+    target: Hayat Standardı
+  - source: Qualifications
+    target: Nitelikler
+  - source: Literacy
+    target: Okuryazarlık
+  - source: Radicals
+    source_forms: [Radical]
+    target: Radikaller
+    forms: [Radikal]
+    case_sensitive: true
+  - source: Turmoil
+    target: Kargaşa
+  - source: Accepted Culture
+    target: Kabul Gören Kültür
+  - source: Primary Culture
+    target: Ana Kültür
+  - source: State Religion
+    target: Devlet Dini
+    forms: [Devlet Dinleri]
+  - source: Cultural Trait
+    target: Kültürel Özellik
+  - source: Heritage Trait
+    target: Köken Özelliği
+    forms: [Köken Özellikleri]
+  - source: Discrimination
+    target: Ayrımcılık
+  - source: Migration Attraction
+    target: Göç Cazibesi
+  - source: Mass Migration
+    target: Toplu Göç
+  - source: Jobseekers
+    source_forms: [Jobseeker]
+    target: İş Arayanlar
+    forms: [İş Arayan]
+  - source: Dependents
+    source_forms: [Dependent]
+    target: Muhtaçlar
+    forms: [Muhtaç]
+    case_sensitive: true
+
+  # Interest groups
+  - source: Landowners
+    target: Toprak Sahipleri
+  - source: Industrialists
+    target: Sanayiciler
+  - source: Armed Forces
+    target: Silahlı Kuvvetler
+  - source: Petite Bourgeoisie
+    target: Küçük Burjuvazi
+  - source: Intelligentsia
+    target: Aydınlar
+  - source: Trade Unions
+    target: Sendikalar
+  - source: Rural Folk
+    target: Kırsal Kesim
+  - source: Devout
+    target: Dindarlar
+    case_sensitive: true
+
+  # Pop types
+  - source: Aristocrats
+    target: Aristokratlar
+  - source: Capitalists
+    target: Kapitalistler
+  - source: Clergymen
+    target: Din Adamları
+  - source: Officers
+    target: Subaylar
+  - source: Bureaucrats
+    target: Bürokratlar
+  - source: Engineers
+    target: Mühendisler
+  - source: Academics
+    target: Akademisyenler
+  - source: Shopkeepers
+    target: Esnaf
+  - source: Clerks
+    target: Kâtipler
+  - source: Machinists
+    target: Makineciler
+  - source: Laborers
+    target: İşçiler
+  - source: Farmers
+    target: Çiftçiler
+  - source: Peasants
+    target: Köylüler
+  - source: Servicemen
+    target: Askeri Personel
+  - source: Slaves
+    target: Köleler
+
+  # Politics
+  - source: Law
+    target: Kanun
+  - source: Law Group
+    target: Kanun Grubu
+    forms: [Kanun Grupları]
+  - source: Enactment
+    source_forms: [Enact, Enacted, Enacting]
+    target: Çıkarma
+    forms: [Çıkar, Çıkarılmış, Çıkarılıyor]
+  - source: Repeal
+    target: Yürürlükten Kaldır
+  - source: Legitimacy
+    target: Meşruluk
+  - source: Authority
+    target: Otorite
+    case_sensitive: true
+  - source: Bureaucracy
+    target: Bürokrasi
+  - source: Influence
+    target: Nüfuz
+    case_sensitive: true
+  - source: Clout
+    target: Tesir
+  - source: Political Movement
+    target: Siyasi Hareket
+  - source: Ideology
+    source_forms: [Ideologies]
+    target: İdeoloji
+  - source: Decree
+    target: Hüküm
+  - source: Journal Entry
+    source_forms: [Journal Entries]
+    target: Günlük Girdisi
+    forms: [Günlük Girdileri]
+  - source: Event
+    target: Olay
+    case_sensitive: true
+  - source: Decision
+    target: Karar
+    case_sensitive: true
+  - source: Modifier
+    target: Etken
+  - source: Head of State
+    target: Devlet Başkanı
+  - source: Ruler
+    target: Hükümdar
+  - source: Heir
+    target: Vâris
+    case_sensitive: true
+  - source: Commander
+    target: Komutan
+  - source: Character
+    target: Karakter
+    case_sensitive: true
+  - source: Election
+    target: Seçim
+  - source: Party
+    source_forms: [Parties]
+    target: Parti
+    case_sensitive: true
+    note: a political party; mods often use Party for something else and override it
+  - source: Political Lobby
+    source_forms: [Political Lobbies]
+    target: Siyasi Lobi
+
+  # Economy
+  - source: Goods
+    target: Mallar
+    case_sensitive: true
+  - source: Building
+    target: Bina
+    case_sensitive: true
+  - source: Building Level
+    target: Bina Seviyesi
+    forms: [Bina Seviyeleri]
+  - source: Max Level
+    target: Azami Seviye
+    note: "modifier names follow the game's pattern; check lookup --key \"_max_level_add$\""
+  - source: Production Method
+    target: Üretim Yöntemi
+    forms: [Üretim Yöntemleri]
+  - source: Throughput
+    target: Üretim Hacmi
+  - source: Construction
+    target: İnşaat
+    case_sensitive: true
+  - source: Construction Sector
+    target: İnşaat Sektörü
+  - source: Market
+    target: Pazar
+  - source: World Market
+    target: Dünya Pazarı
+  - source: Market Access
+    target: Pazar Erişimi
+  - source: Infrastructure
+    target: Altyapı
+  - source: Treasury
+    target: Hazine
+  - source: Gold Reserves
+    target: Altın Rezervleri
+  - source: Investment Pool
+    target: Yatırım Havuzu
+  - source: Company
+    source_forms: [Companies]
+    target: Şirket
+    case_sensitive: true
+    note: a Victoria 3 company (the game concept)
+  - source: Wage
+    target: Ücret
+  - source: Tariff
+    target: Gümrük Vergisi
+    forms: [Gümrük Vergileri]
+  - source: Shortage
+    target: Kıtlık
+  - source: Subsistence
+    target: Geçim
+  - source: Arable Land
+    target: İşlenebilir Toprak
+  - source: Resource Potential
+    target: Kaynak Potansiyeli
+    forms: [Kaynak Potansiyelleri]
+  - source: Port
+    target: Liman
+    case_sensitive: true
+  - source: Barracks
+    target: Kışla
+  - source: Convoy
+    target: Konvoy
+  - source: Gross Domestic Product
+    target: Gayrı Safi Yurtiçi Hasıla
+  - source: GDP
+    target: GSYİH
+    case_sensitive: true
+
+  # Technology
+  - source: Technology
+    source_forms: [Technologies]
+    target: Teknoloji
+  - source: Technology Spread
+    source_forms: [Tech Spread]
+    target: Teknoloji Yayılımı
+
+  # Diplomacy and states
+  - source: State
+    target: Vilayet
+    case_sensitive: true
+    note: "the map state, not a country"
+  - source: State Region
+    target: Vilayet Bölgesi
+    forms: [Vilayet Bölgeleri]
+  - source: Incorporated
+    target: Birleşik
+  - source: Unincorporated
+    target: Özerk
+  - source: Homeland
+    target: Anavatan
+  - source: Subject
+    target: Egemenlik Altındaki Ülke
+    case_sensitive: true
+    note: only the diplomatic concept (a subject country)
+  - source: Overlord
+    target: Bağlı Olunan Ülke
+  - source: Vassal
+    target: Vasal
+  - source: Puppet
+    target: Kukla
+  - source: Protectorate
+    target: Protektora
+  - source: Tributary
+    source_forms: [Tributaries]
+    target: Haraçlı
+  - source: Power Bloc
+    target: Ülkeler Bloku
+    forms: [Ülkeler Blokları]
+  - source: Great Power
+    target: Üstün Güç
+  - source: Major Power
+    target: Büyük Güç
+  - source: Minor Power
+    target: Orta Güç
+  - source: Diplomatic Play
+    target: Diplomatik Hamle
+  - source: Diplomatic Action
+    target: Diplomatik Eylem
+  - source: Diplomatic Pact
+    target: Diplomatik Pakt
+  - source: Infamy
+    target: Kötü Nam
+  - source: Relations
+    target: İlişkiler
+    case_sensitive: true
+  - source: Rivalry
+    source_forms: [Rivalries]
+    target: Rekabet
+  - source: Obligation
+    target: Yükümlülük
+  - source: Treaty
+    source_forms: [Treaties]
+    target: Antlaşma
+  - source: Truce
+    target: Ateşkes
+  - source: Claim
+    target: Hak İddiası
+    forms: [Hak İddiaları]
+    case_sensitive: true
+  - source: Secession
+    target: Ayrılma
+  - source: Liberty Desire
+    target: Özgürlük İsteği
+
+  # Military
+  - source: War Goal
+    target: Savaş Hedefi
+    forms: [Savaş Hedefleri]
+  - source: War Support
+    target: Savaş Desteği
+  - source: Peace Deal
+    target: Barış Antlaşması
+    forms: [Barış Antlaşmaları]
+  - source: Battalion
+    target: Tabur
+  - source: Manpower
+    target: İnsan Gücü
+  - source: Mobilization
+    target: Seferberlik
+  - source: Conscription
+    target: Askeralma
+  - source: Conscripts
+    target: Acemiler
+  - source: Army
+    source_forms: [Armies]
+    target: Ordu
+  - source: Navy
+    target: Donanma
+  - source: Fleet
+    target: Filo
+  - source: Flotilla
+    target: Filotilla
+  - source: Morale
+    target: Moral
+  - source: Attrition
+    target: Yıpranma
+
+placeholders: {}

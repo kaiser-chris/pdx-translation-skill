@@ -109,10 +109,18 @@ to find existing translations that disagree, and retranslate those keys with
 
 ## Extending the game glossary
 
-The game glossary belongs to this skill and serves every mod. Add a term only
-when it is the game's word (check with `lookup --game`), it shows up in plain
-text in mods, and a translator without the game at hand would likely pick
-another word. Leave out terms that translate to the obvious word and English
-words that mostly aren't game terms. Run `go test ./internal/glossary` after
-editing; it checks that the file loads and that no `avoid` entry is part of its
-own target.
+The game glossary belongs to this skill and serves every mod. There is one for
+every language the game ships: German, French, Spanish, Brazilian Portuguese,
+Polish, Russian, Turkish, Japanese, Korean and Simplified Chinese. All cover
+the same terms, so a term added to one should be added to all, with each
+target taken from that language's game files.
+
+Add a term only when it is the game's word (check with `lookup --game`), it
+shows up in plain text in mods, and a translator without the game at hand would
+likely pick another word. Leave out terms that translate to the obvious word
+and English words that mostly aren't game terms. Run `go test ./internal/glossary`
+after editing; it checks that every file loads, covers the core terms and that
+no `avoid` entry is part of its own target.
+
+Only the German glossary has `avoid` lists so far. Add them for another
+language only for words a native speaker confirms are wrong in every context.

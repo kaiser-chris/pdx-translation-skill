@@ -1,0 +1,411 @@
+# Game glossary: Victoria 3, English → Russian.
+#
+# The game's own words for its concepts, taken from Paradox's Russian
+# translation (concept_*, interest group, pop type and building keys). It is
+# built into pdx-translate and layered under every mod's glossary; a mod
+# glossary entry with the same source replaces the entry here.
+#
+# The terms are the same as in the German game glossary. Targets are the
+# forms the game shows for the concept; forms are other forms the game itself
+# uses (mostly plurals). When in doubt, check with:
+#   pdx-translate lookup --lang russian --game "<term>"
+#
+# Mismatches with this glossary are reported as info, not warnings: the game
+# itself is not fully consistent. No avoid lists yet: only add words there
+# that a native speaker has confirmed are wrong in every context.
+language: russian
+
+notes:
+  - Use the game's Russian vocabulary from the glossary; players know these words from the game's interface.
+  - "Pop is группа населения (plural группы населения), as in the game."
+  - "Targets are in the nominative; decline them as the sentence needs. Declined forms count as matches only where the stem is unchanged, so a mismatch report on a correctly declined term can be ignored."
+  - "Concept names are capitalized only at the start of a sentence or label."
+  - "Quotes are «…», with „…“ inside them; dashes are em dashes ( — )."
+
+terms:
+  # Pops and society
+  - source: Pop
+    target: Группа населения
+    forms: [Группы населения]
+    case_sensitive: true
+  - source: Interest Group
+    target: Заинтересованная группа
+    forms: [Заинтересованные группы]
+  - source: Strata
+    source_forms: [Stratum]
+    target: класс
+  - source: Lower Strata
+    target: Низший класс
+  - source: Middle Strata
+    target: Средний класс
+  - source: Upper Strata
+    target: Высший класс
+  - source: Standard of Living
+    target: Уровень жизни
+  - source: Qualifications
+    target: Квалификации
+  - source: Literacy
+    target: Грамотность
+  - source: Radicals
+    source_forms: [Radical]
+    target: Радикалы
+    forms: [Радикал]
+    case_sensitive: true
+  - source: Turmoil
+    target: Беспорядки
+  - source: Accepted Culture
+    target: Приемлемая культура
+    forms: [Приемлемые культуры]
+  - source: Primary Culture
+    target: Основная культура
+    forms: [Основные культуры]
+  - source: State Religion
+    target: Государственная религия
+    forms: [Государственные религии]
+  - source: Cultural Trait
+    target: Культурная особенность
+    forms: [Культурные особенности]
+  - source: Heritage Trait
+    target: Особенность наследия
+    forms: [Особенности наследия]
+  - source: Discrimination
+    target: Дискриминация
+  - source: Migration Attraction
+    target: Миграционная привлекательность
+  - source: Mass Migration
+    target: Массовая миграция
+    forms: [Массовые миграции]
+  - source: Jobseekers
+    source_forms: [Jobseeker]
+    target: Соискатели
+    forms: [Соискатель]
+  - source: Dependents
+    source_forms: [Dependent]
+    target: Иждивенцы
+    forms: [Иждивенец]
+    case_sensitive: true
+
+  # Interest groups
+  - source: Landowners
+    target: Землевладельцы
+  - source: Industrialists
+    target: Промышленники
+  - source: Armed Forces
+    target: Вооружённые силы
+  - source: Petite Bourgeoisie
+    target: Мелкие буржуа
+  - source: Intelligentsia
+    target: Интеллигенты
+  - source: Trade Unions
+    target: Профсоюзы
+  - source: Rural Folk
+    target: Селяне
+  - source: Devout
+    target: Верующие
+    case_sensitive: true
+
+  # Pop types
+  - source: Aristocrats
+    target: Аристократы
+  - source: Capitalists
+    target: Капиталисты
+  - source: Clergymen
+    target: Священнослужители
+  - source: Officers
+    target: Офицеры
+  - source: Bureaucrats
+    target: Чиновники
+  - source: Engineers
+    target: Инженеры
+  - source: Academics
+    target: Учёные
+  - source: Shopkeepers
+    target: Лавочники
+  - source: Clerks
+    target: Служащие
+  - source: Machinists
+    target: Механики
+  - source: Laborers
+    target: Рабочие
+  - source: Farmers
+    target: Фермеры
+  - source: Peasants
+    target: Крестьяне
+  - source: Servicemen
+    target: Военнослужащие
+  - source: Slaves
+    target: Рабы
+
+  # Politics
+  - source: Law
+    target: Закон
+  - source: Law Group
+    target: Категория законов
+    forms: [Категории законов]
+  - source: Enactment
+    source_forms: [Enact, Enacted, Enacting]
+    target: Принятие
+    forms: [Принять, Принят, принято]
+  - source: Repeal
+    target: Отмена
+  - source: Legitimacy
+    target: Легитимность
+  - source: Authority
+    target: Авторитет
+    case_sensitive: true
+  - source: Bureaucracy
+    target: Бюрократия
+  - source: Influence
+    target: Влияние
+    case_sensitive: true
+  - source: Clout
+    target: Уровень влияния
+  - source: Political Movement
+    target: Политическое движение
+    forms: [Политические движения]
+  - source: Ideology
+    source_forms: [Ideologies]
+    target: Идеология
+    forms: [Идеологии]
+  - source: Decree
+    target: Указ
+  - source: Journal Entry
+    source_forms: [Journal Entries]
+    target: Запись в дневнике
+    forms: [Записи в дневнике]
+  - source: Event
+    target: Событие
+    forms: [События]
+    case_sensitive: true
+  - source: Decision
+    target: Решение
+    forms: [Решения]
+    case_sensitive: true
+  - source: Modifier
+    target: Модификатор
+  - source: Head of State
+    target: Глава государства
+  - source: Ruler
+    target: Правитель
+    forms: [Правители]
+  - source: Heir
+    target: Наследник
+    case_sensitive: true
+  - source: Commander
+    target: Командир
+  - source: Character
+    target: Персонаж
+    case_sensitive: true
+  - source: Election
+    target: Выборы
+  - source: Party
+    source_forms: [Parties]
+    target: Партия
+    forms: [Партии]
+    case_sensitive: true
+    note: a political party; mods often use Party for something else and override it
+  - source: Political Lobby
+    source_forms: [Political Lobbies]
+    target: Политическое лобби
+    forms: [Политические лобби]
+
+  # Economy
+  - source: Goods
+    target: Товары
+    case_sensitive: true
+  - source: Building
+    target: Сооружение
+    forms: [Сооружения]
+    case_sensitive: true
+  - source: Building Level
+    target: Уровень сооружения
+    forms: [Уровни сооружения]
+  - source: Max Level
+    target: макс. уровень
+    forms: [макс. уровню, максимальный уровень]
+    note: "modifier names follow the game's pattern; check lookup --key \"_max_level_add$\""
+  - source: Production Method
+    target: Производственный метод
+    forms: [Производственные методы]
+  - source: Throughput
+    target: Товарооборот
+  - source: Construction
+    target: Строительство
+    case_sensitive: true
+  - source: Construction Sector
+    target: Строительные сектора
+  - source: Market
+    target: Рынок
+    forms: [Рынки]
+  - source: World Market
+    target: Мировой рынок
+  - source: Market Access
+    target: Доступность рынка
+  - source: Infrastructure
+    target: Инфраструктура
+  - source: Treasury
+    target: Казна
+  - source: Gold Reserves
+    target: Золотой запас
+  - source: Investment Pool
+    target: Инвестиционный пул
+  - source: Company
+    source_forms: [Companies]
+    target: Компания
+    forms: [Компании]
+    case_sensitive: true
+    note: a Victoria 3 company (the game concept)
+  - source: Wage
+    target: Зарплата
+    forms: [Зарплаты]
+  - source: Tariff
+    target: Пошлина
+    forms: [Пошлины]
+  - source: Shortage
+    target: Дефицит
+  - source: Subsistence
+    target: Натуральное хозяйство
+  - source: Arable Land
+    target: Пахотные земли
+  - source: Resource Potential
+    target: Ресурсный потенциал
+    forms: [Ресурсные потенциалы]
+  - source: Port
+    target: Порт
+    case_sensitive: true
+  - source: Barracks
+    target: Казармы
+  - source: Convoy
+    target: Конвой
+    forms: [Конвои]
+  - source: Gross Domestic Product
+    target: Валовой внутренний продукт
+  - source: GDP
+    target: ВВП
+    case_sensitive: true
+
+  # Technology
+  - source: Technology
+    source_forms: [Technologies]
+    target: Технология
+    forms: [Технологии]
+  - source: Technology Spread
+    source_forms: [Tech Spread]
+    target: Распространение технологий
+
+  # Diplomacy and states
+  - source: State
+    target: Область
+    forms: [Области]
+    case_sensitive: true
+    note: "the map state, not a country"
+  - source: State Region
+    target: Регион
+  - source: Incorporated
+    target: Включено
+  - source: Unincorporated
+    target: Невключённая
+  - source: Homeland
+    target: Родина
+    forms: [Родины]
+  - source: Subject
+    target: Субъект
+    case_sensitive: true
+    note: only the diplomatic concept (a subject country)
+  - source: Overlord
+    target: Сюзерен
+  - source: Vassal
+    target: Вассал
+  - source: Puppet
+    target: Марионетка
+    forms: [Марионетки]
+  - source: Protectorate
+    target: Протекторат
+  - source: Tributary
+    source_forms: [Tributaries]
+    target: Данник
+  - source: Power Bloc
+    target: Блок государств
+    forms: [Блоки государств]
+  - source: Great Power
+    target: Великая держава
+    forms: [Великие державы]
+  - source: Major Power
+    target: Крупная держава
+    forms: [Крупные державы]
+  - source: Minor Power
+    target: Малая держава
+    forms: [Малые державы]
+  - source: Diplomatic Play
+    target: Дипломатическая игра
+    forms: [Дипломатические игры]
+  - source: Diplomatic Action
+    target: Дипломатическое действие
+    forms: [Дипломатические действия]
+  - source: Diplomatic Pact
+    target: Дипломатический пакт
+    forms: [Дипломатические пакты]
+  - source: Infamy
+    target: Дурная слава
+    forms: [дурной славы, дурную славу]
+  - source: Relations
+    target: Отношения
+    case_sensitive: true
+  - source: Rivalry
+    source_forms: [Rivalries]
+    target: Соперничество
+    forms: [Соперничества]
+  - source: Obligation
+    target: Обязательство
+    forms: [Обязательства]
+  - source: Treaty
+    source_forms: [Treaties]
+    target: Договор
+  - source: Truce
+    target: Перемирие
+    forms: [Перемирия]
+  - source: Claim
+    target: Претензия
+    forms: [Претензии]
+    case_sensitive: true
+  - source: Secession
+    target: Отделение
+    forms: [Отделения]
+  - source: Liberty Desire
+    target: Желание свободы
+
+  # Military
+  - source: War Goal
+    target: Цель войны
+    forms: [Цели войны]
+  - source: War Support
+    target: Воинственность
+  - source: Peace Deal
+    target: Мирный договор
+    forms: [Мирные договоры]
+  - source: Battalion
+    target: Батальон
+  - source: Manpower
+    target: Личный состав
+  - source: Mobilization
+    target: Мобилизация
+  - source: Conscription
+    target: Воинский призыв
+  - source: Conscripts
+    target: Призывники
+  - source: Army
+    source_forms: [Armies]
+    target: Армия
+    forms: [Армии]
+  - source: Navy
+    target: Флот
+  - source: Fleet
+    target: Флот
+  - source: Flotilla
+    target: Флотилия
+  - source: Morale
+    target: Боевой дух
+  - source: Attrition
+    target: Истощение
+
+placeholders: {}
