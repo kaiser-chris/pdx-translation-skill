@@ -30,7 +30,7 @@ anyway.
 | `length` | warning | Much longer or shorter than the source. Shorten, or check that nothing was left out. |
 | `linebreak` | warning | Match the source's `\n` count. |
 | `quotes` | warning | Use `\"` or typographic quotes. |
-| `orphan` | warning | The key no longer exists in the source. Tell the user; don't delete it unasked. |
+| `orphan` | warning | The key no longer exists in the source, so the game never shows it. `prune --lang <lang> --dry-run` lists them, `prune --lang <lang>` removes them. Lines a person wrote are listed as `(person)`: ask before removing those. |
 | `duplicate` | warning | The key is defined twice in the mod. Tell the user. |
 | `reference` | warning | The source text references a key that doesn't exist (often a typo in the source). Tell the user; this isn't a translation problem. |
 | `legacy` | info | An old DeepL line. Retranslate it with `--include-legacy`. |

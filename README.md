@@ -72,6 +72,7 @@ pdx-translate glossary add --lang german --source Supremacy --target Vorherrscha
 pdx-translate lookup --lang german "Supremacy"           # how the game and mod translate it
 pdx-translate context --lang german --next 20            # next batch with full context
 pdx-translate apply --lang german --input batch.json     # write a batch back
+pdx-translate prune --lang german --dry-run               # list keys the source no longer has; without --dry-run, remove them
 ```
 
 The full workflow is in [SKILL.md](SKILL.md) and [references/](references/).

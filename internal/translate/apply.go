@@ -57,6 +57,10 @@ func Apply(p *project.Project, language string, translations map[string]string, 
 		outcome := Outcome{Key: key}
 
 		source, ok := base.Keys[key]
+		if ok && text != "" {
+			text = withEdgeSpace(source.Text, text)
+		}
+
 		switch {
 		case !ok:
 			outcome.Reason = "not a key of " + base.Name
@@ -357,4 +361,20 @@ func crlf(file *modloc.File) bool {
 	}
 
 	return strings.Contains(string(data), "\r\n")
+}
+
+// withEdgeSpace gives a trimmed translation the spaces its source text starts
+// and ends with. Texts that are joined to others in game, such as
+// " in [State]", rely on them, and they are easily lost on the way here.
+func withEdgeSpace(source, text string) string {
+	const space = " 	"
+
+	leading := source[:len(source)-len(strings.TrimLeft(source, space))]
+	trailing := source[len(strings.TrimRight(source, space)):]
+
+	if strings.Trim(source, space) == "" {
+		return text
+	}
+
+	return leading + text + trailing
 }

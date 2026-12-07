@@ -487,3 +487,59 @@ func clipText(text string, limit int) string {
 
 	return string(runes[:limit]) + "…"
 }
+
+func runPrune(args []string) int {
+	flags := flag.NewFlagSet("prune", flag.ExitOnError)
+	configPath := flags.String("config", "", "project file")
+	language := flags.String("lang", "", "target language")
+	file := flags.String("file", "", "only files whose path contains this")
+	dryRun := flags.Bool("dry-run", false, "list the keys, remove nothing")
+	flags.Parse(args)
+
+	p, code := openLanguage(*configPath, *language)
+	if p == nil {
+		return code
+	}
+
+	lang := *language
+	if lang == "" {
+		lang = p.Config.Languages[0]
+	}
+
+	if lang == p.Config.BaseLanguage {
+		return fail("%s is the base language; it has no orphaned keys", lang)
+	}
+
+	result, err := translate.Prune(p, lang, translate.PruneOptions{File: *file, DryRun: *dryRun})
+	if err != nil {
+		return fail("%v", err)
+	}
+
+	current := ""
+	for _, key := range result.Keys {
+		if key.File != current {
+			current = key.File
+			fmt.Println(current)
+		}
+
+		by := "person"
+		if key.Marker != "" {
+			by = key.Marker
+		}
+
+		fmt.Printf("  :%d %s (%s) - %s\n", key.Line, key.Key, by, clipText(key.Text, 80))
+	}
+
+	removed, deleted := "removed", "deleted"
+	if *dryRun {
+		removed, deleted = "would remove", "would delete"
+	}
+
+	for _, name := range result.DeletedFiles {
+		fmt.Printf("%s %s: nothing but orphaned keys, and no %s file\n", deleted, name, p.Config.BaseLanguage)
+	}
+
+	fmt.Printf("%s %d orphaned keys from %s (keys %s no longer has).\n", removed, len(result.Keys), lang, p.Config.BaseLanguage)
+
+	return 0
+}

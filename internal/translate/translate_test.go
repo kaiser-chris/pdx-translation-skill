@@ -194,3 +194,137 @@ func TestContext(t *testing.T) {
 		}
 	}
 }
+
+// A text that starts or ends with a space is joined to another one in game.
+// The translation keeps those spaces, whether or not it was given with them.
+func TestApplyKeepsEdgeSpace(t *testing.T) {
+	configPath := copyProject(t)
+	root := filepath.Dir(configPath)
+
+	english := filepath.Join(root, "mod", "localization", "english", "test_l_english.yml")
+
+	data, err := os.ReadFile(english)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	data = append(data, []byte(" test_edge_lead: \" in the capital\"\n test_edge_both: \" of \"\n")...)
+	if err := os.WriteFile(english, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	p, err := project.Open(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got := p.Base().Keys["test_edge_lead"].Text; got != " in the capital" {
+		t.Fatalf("source lost its space: %q", got)
+	}
+
+	outcomes, err := translate.Apply(p, "german", map[string]string{
+		"test_edge_lead": "in der Hauptstadt",
+		"test_edge_both": "  von ",
+	}, translate.ApplyOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, outcome := range outcomes {
+		if !outcome.Written {
+			t.Errorf("%s not written: %s", outcome.Key, outcome.Reason)
+		}
+	}
+
+	reopened, err := project.Open(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	german := reopened.Mod.Language("german")
+	if got := german.Keys["test_edge_lead"].Text; got != " in der Hauptstadt" {
+		t.Errorf("leading space: %q", got)
+	}
+
+	if got := german.Keys["test_edge_both"].Text; got != " von " {
+		t.Errorf("both spaces: %q", got)
+	}
+
+	base := reopened.Base()
+	if status := state.Classify(base.Keys["test_edge_lead"], german.Keys["test_edge_lead"]); status != state.Machine {
+		t.Errorf("status %s after apply", status)
+	}
+}
+
+func TestPrune(t *testing.T) {
+	configPath := copyProject(t)
+
+	// A file that only the translation has, holding nothing but orphans.
+	leftover := filepath.Join(filepath.Dir(configPath), "mod", "localization", "german", "gone_l_german.yml")
+	if err := os.WriteFile(leftover, []byte("\xef\xbb\xbfl_german:\n gone_key: \"Weg\"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	germanFile := filepath.Join(filepath.Dir(configPath), "mod", "localization", "german", "test_l_german.yml")
+	before, err := os.ReadFile(germanFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	p, err := project.Open(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	preview, err := translate.Prune(p, "german", translate.PruneOptions{DryRun: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(preview.Keys) != 2 || len(preview.DeletedFiles) != 1 {
+		t.Fatalf("dry run: %+v", preview)
+	}
+
+	if after, _ := os.ReadFile(germanFile); !bytes.Equal(before, after) {
+		t.Fatal("dry run changed a file")
+	}
+
+	if _, err := translate.Prune(p, "german", translate.PruneOptions{}); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := os.Stat(leftover); !os.IsNotExist(err) {
+		t.Errorf("file with only orphans is still there: %v", err)
+	}
+
+	after, err := os.ReadFile(germanFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Only the orphan's line is gone; every other byte stays.
+	var want [][]byte
+	for _, line := range bytes.SplitAfter(before, []byte("\n")) {
+		if !bytes.Contains(line, []byte("old_key:")) {
+			want = append(want, line)
+		}
+	}
+
+	if !bytes.Equal(after, bytes.Join(want, nil)) {
+		t.Errorf("file after prune:\n%s", after)
+	}
+
+	reopened, err := project.Open(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	result, err := check.Run(reopened, check.Options{Languages: []string{"german"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got := issues(result, "orphan"); len(got) != 0 {
+		t.Errorf("orphans left: %+v", got)
+	}
+}

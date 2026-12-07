@@ -54,6 +54,7 @@ folder and set it this way; never write it into `pdx-translate.json`.
 | `lookup` | see how the game (and the mod) translates a word or key pattern |
 | `context` | get the next batch of keys with everything needed to translate them |
 | `apply` | write a JSON object `{"key": "translation"}` into the files |
+| `prune` | remove orphaned keys, the translations of keys the source no longer has (`--dry-run` lists them) |
 
 ## Key status
 

@@ -25,6 +25,7 @@ var commands = map[string]command{
 	"apply":    {"write translations from a JSON object {key: text} into the files", runApply},
 	"lookup":   {"search the game's and the mod's texts with their translations", runLookup},
 	"terms":    {"list frequent mod terms that have no glossary entry yet", runTerms},
+	"prune":    {"remove orphaned keys: translations of keys the base language no longer has", runPrune},
 	"glossary": {"show the game and mod glossary, create the mod glossary, add terms", runGlossary},
 }
 
